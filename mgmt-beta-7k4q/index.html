@@ -140,7 +140,7 @@ function restart(){for(const k in A)delete A[k];A.areas=[];i=0;show();}
 function pick(j){const q=Q[i];A[q.id]=q.o[j][1];A[q.id+'_i']=j;i++;show();}
 function tg(k,el){const x=A.areas.indexOf(k);x<0?A.areas.push(k):A.areas.splice(x,1);el.classList.toggle('on');}
 function nxt(){const q=Q[i];if(q.type=="num"){const raw=document.getElementById('in').value,v=+raw;if(raw===''||(!v&&!q.zero))return;A[q.id]=v;}else if(!A.areas.length)return;i++;show();}
-function st(s){s=s.toLowerCase();return /closed|no funds/.test(s)?['x','Closed']:/limited|not stated|verify|subject/.test(s)?['l','Limited']:['o','Open']}
+function st(s){s=s.toLowerCase().replace(/\bno closed\b/g,'');return /closed|no funds/.test(s)?['x','Closed']:/limited|not stated|verify|subject/.test(s)?['l','Limited']:['o','Open']}
 function line(p){return (p.assistance_type!=='not stated'?p.assistance_type:p.geography).split(/[;(]/)[0]}
 function card(p,b,e){const s=st(p.funding_status),v=incomeVerdict(p,b);return `<div class=c><b>${p.name}</b><span class="st ${s[0]}">${s[1]}</span><br><span class=amt>${p.assistance_amount=='not stated'?'Amount varies':p.assistance_amount.split(' (')[0]}</span> · ${line(p)}<div class="inc ${/fits/.test(v)?'ok':/over/.test(v)?'bad':''}">${v}</div><a href="${p.source_url}" target=_blank>Program details</a>${e.ver.length?`<div class=sm>Confirm: ${e.ver[0].split(':')[0].toLowerCase()}</div>`:''}</div>`}
 const isState=p=>{const r=RULES[p.name]||{};return !r.counties&&!r.cities&&!/first mortgage\)/.test(p.name)};

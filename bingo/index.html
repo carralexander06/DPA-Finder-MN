@@ -155,7 +155,7 @@ document.querySelectorAll("#fgTog button").forEach(b=>{
   b.onclick=()=>{document.querySelectorAll("#fgTog button").forEach(x=>x.classList.remove("on"));b.classList.add("on");fg=b.dataset.v==="yes";};
 });
 function isOpen(s){
-  const t=(s||"").toLowerCase();
+  const t=(s||"").toLowerCase().replace(/\bno closed\/exhausted\b/g,'').replace(/\bno closed\b/g,'');
   if(/\bno funds\b|closed|exhausted|capacity reached|applications closed/.test(t)) return false;
   if(/\bopen\b|funds available|limited funds|accepting|applications now being accepted|pre-appl/.test(t)) return true;
   return false;
