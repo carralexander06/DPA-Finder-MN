@@ -25,7 +25,7 @@ const RULES={
 "Project Reinvest DPA":{counties:["anoka","carver","dakota","hennepin","ramsey","scott","washington"],closed:true},
 "Stearns County HTF DPA":{counties:["stearns"],closed:true},
 "Welcome Home DPA":{closed:true},
-"Minneapolis Homes: Access DPA":{cities:["minneapolis"],closed:true},
+"Minneapolis Homes: Access DPA":{cities:["minneapolis"]},
 "Minneapolis Down Payment Assistance Loan":{cities:["minneapolis"],ft:true},
 "Saint Paul Citywide Downpayment Assistance (incl. First Gen layer)":{cities:["st paul","st. paul","saint paul"],ami:80,edu:true,closed:true,verify:["assets < $25,000"]},
 "Carver County CDA Standard DPA":{counties:["carver"],income:()=>131500,edu:true,ftOrFg:true},
