@@ -82,8 +82,7 @@ h2{font-size:23px;letter-spacing:-.01em}
 /* ==== ANALYTICS CONFIG: paste ONE value. Nothing loads while provider is 'none'. ====
    provider: 'none' | 'ga4' | 'plausible' | 'goatcounter'
    id: ga4 -> 'G-XXXXXXXXXX' ; plausible -> site domain e.g. 'name.github.io' ; goatcounter -> code e.g. 'mndpa' (from mndpa.goatcounter.com) */
-window.DPA_FORM={provider:'formspree',id:'mvkkdapp'}; /* Real Estate Radio leads only. Do not reuse mvkkdapp for the newsletter. */
-/* MN DPA Update newsletter. Paste the new Formspree id (formspree.io/f/XXXXXXX). Leave this placeholder until that form exists. */
+/* MN DPA Update newsletter. Paste the new Formspree id (formspree.io/f/XXXXXXX). Leave this placeholder until that form exists. Do not reuse mvkkdapp. */
 window.ALERTS_FORM_ID="REPLACE_WITH_ALERTS_FORM_ID";
 window.DPA_ANALYTICS={provider:'goatcounter',id:'mortgage-rer-track'};
 (function(){var c=window.DPA_ANALYTICS||{},p=c.provider,id=(c.id||'').trim();function L(s,a){var e=document.createElement('script');e.async=true;e.src=s;for(var k in a||{})e.setAttribute(k,a[k]);document.head.appendChild(e)}
@@ -110,8 +109,9 @@ window.dpaTrack=function(ev,props){try{if(p==='ga4'&&window.gtag)gtag('event',ev
 </div></section>
 <section class=step><span class=step-n>3</span><div><b>Get approved by a mortgage lender</b>
 <p>A lender is who gets you approved for DPA.</p>
-<a class=step-btn href="sms:6124773614?&body=Hi%20Alex%20%E2%80%94%20%5BDPA%20Finder%20site%5D%20I%27d%20like%20to%20get%20approved%20for%20down%20payment%20help.">Text me</a>
-<p class=lo-line>Alex Carr · Associated Bank · NMLS #2235708</p>
+<a class=step-btn href="sms:6124773614?&body=Hi%20Alex%20%E2%80%94%20%5BDPA%20Finder%20site%5D%20I%27d%20like%20to%20get%20approved%20for%20down%20payment%20help.">Text Alex · 612-477-3614</a>
+<p class=lo-line>Alex Carr, AVP, CRA Mortgage Loan Officer<br>Associated Bank · NMLS #2235708</p>
+<p class=sm>Cell/text <a href="sms:6124773614">612-477-3614</a> · Office <a href="tel:+16513061775">651-306-1775</a></p>
 <p class=ig>Follow <a href="https://www.instagram.com/mortgage_quarterback_/" target=_blank rel=noopener>@mortgage_quarterback_</a></p>
 </div></section>
 </div>
@@ -161,21 +161,12 @@ const isState=p=>{const r=RULES[p.name]||{};return !r.counties&&!r.cities&&!/fir
 let MATCH=[],FEAT=false;function section(title,list,b){const y=[],n=[];list.forEach(p=>{if(/^Associated Bank PATH/.test(p.name)&&FEAT)return;const e=evaluate(p,b);if(e.fail.some(x=>/^This program (only covers|is only for homes in)/.test(x)))return;(e.cat=='Not eligible'?n:y).push([p,e])});
  y.sort((a,c)=>(st(a[0].funding_status)[1]=='Closed')-(st(c[0].funding_status)[1]=='Closed'));
  y.forEach(([p])=>{if(!MATCH.includes(p.name))MATCH.push(p.name.replace(/^Associated Bank /,''))});return `<h3>${title}</h3>`+(y.length?y.map(([p,e])=>card(p,b,e)).join(''):'<div class=sm>No matching programs found here.</div>')+(n.length?`<details class=nf><summary>Why ${n.length} other program${n.length>1?'s':''} here don't fit</summary>${n.map(([p,e])=>`<div class=why><b>${p.name}</b><br>${e.fail.slice(0,2).join(' ')}</div>`).join('')}</details>`:'');}
-function mailto(){const yn=v=>v?'Yes':'No',m=v=>v==null?'Not sure':v;
- const body=`Hi Eric and Mark,\n\n[DPA Finder site] I used the MN DPA Finder website quiz and have a question.\n\nMy answers:\n- Household size: ${A.hh}\n- Income of people on loan: $${A.qual}\n- Household income: $${A.hhinc}\n- Credit score: ${m(A.credit)}\n- First-time buyer: ${yn(A.ft)}\n- First-generation: ${yn(A.fg)}\n- Homebuyer education: ${A.edu?'Done':'Not yet'}\n- Areas: ${A.areas.join(', ')}${A.addr&&A.addr.geoid?`\n- Address checked: ${A.addr.matched} (tract ${A.addr.geoid}, ${A.addr.lmi?'LMI':'not LMI'})`:''}\n\nPrograms I may qualify for:\n${MATCH.map(x=>'- '+x).join('\n')}\n\nThanks!\n\nFinder: https://bit.ly/4iouMkJ\nSource: MN DPA Finder website (carralexander06.github.io/DPA-Finder-MN)`;
- return 'mailto:epredlinger@cbburnet.com,mjduevel@cbburnet.com?subject='+encodeURIComponent('[DPA Finder site] DPA program question')+'&body='+encodeURIComponent(body);}
 function lmiBox(){const a=A.addr||{};let res='';
  if(a.busy)res='<div class=sm>Checking…</div>';else if(a.err)res=`<div class="lr red">${a.err}</div>`;
  else if(a.geoid)res=!a.mn?`<div class="lr red">That address isn't in Minnesota.</div>`:`<div class="lr ${a.lmi?'green':'red'}">${a.lmi?'✓ This address is in a low-to-moderate income census tract':'✗ Not in a low-to-moderate income census tract'}</div><div class=sm>${a.matched} · tract ${a.geoid}${a.county?'':' · not in a PATH county'}</div>`;
  return `<div class=c id=lmibox><b>Have an address in mind?</b><div class=sm>Check if it's in a low-to-moderate income area (helps with PATH).</div><input id=addr placeholder="Street, city, MN ZIP" value="${(a.input||'').replace(/"/g,'&quot;')}" style="width:100%;padding:10px;font-size:15px;border:2px solid #dde;border-radius:8px;margin:8px 0" onkeydown="if(event.key=='Enter')lookupAddr()"><button onclick=lookupAddr() style="width:100%">Check address</button>${res}
  <div class=sm style="margin-top:6px">Uses the U.S. Census Bureau geocoder and FFIEC 2025 census tract income data (low/moderate = tract median family income under 80% of the area's). <a href="https://geomap.ffiec.gov/ffiecgeomap/" target=_blank>Double-check on the FFIEC Geocoder</a></div></div>`}
 function amtNum(p){const m=(p.assistance_amount||'').match(/\$([\d,]+)/);return m?+m[1].replace(/,/g,''):0}
-
-function leadSubmit(e){e.preventDefault();const f=e.target,d=new FormData(f);d.set('channel','website');d.set('note','[DPA Finder site] '+(d.get('note')||''));const c=(d.get('contact')||'').trim();if(!c||!(/@/.test(c)||c.replace(/\D/g,'').length>=10)){alert('Please enter a valid phone or email.');return false}
- const cfg=window.DPA_FORM||{},id=(cfg.id||'').trim(),ok=()=>{f.hidden=true;document.getElementById('leadok').hidden=false;window.dpaTrack&&dpaTrack('lead_submit',{source:'real-estate-radio'})};
- if(cfg.provider==='formspree'&&id){f.action='https://formspree.io/f/'+encodeURIComponent(id);f.method='POST';fetch(f.action,{method:'POST',body:d,headers:{Accept:'application/json'}}).then(r=>{if(r.ok)ok();else throw 0}).catch(()=>alert('Sorry, that didn\'t go through. Please text or email instead.'));return false}
- const b=`Name: ${d.get('name')}\nContact: ${c}\nHeard on Real Estate Radio: ${d.get('heard_on_radio')?'Yes':'No'}\nNote: ${d.get('note')||''}\nMatched programs: ${d.get('matches')}\nSource: real-estate-radio\nChannel: website (DPA Finder site)`;
- location.href='mailto:alexander.carr.social@gmail.com?subject='+encodeURIComponent('[DPA Finder site] MN DPA Finder lead')+'&body='+encodeURIComponent(b);ok();return false}
 
 const isMNH=p=>p.administrator==="Minnesota Housing"||/^MN Housing /.test(p.name);
 const STACK_ID={
@@ -304,19 +295,7 @@ function results(){MATCH=[];const hr=undefined,price=undefined;
  h+=lmiBox();
  if(r.length)h+=`<h4>Doesn't fit (${r.length})</h4><div class=rg>`+r.map(x=>card(x,i++)).join('')+'</div>';
  h+=mnhCard();
- h+=`<div class="c rer" style="margin-top:18px"><div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#0a5;font-weight:700">Real Estate Radio · myTalk 107.1</div><b>Want more information?</b><div class=sm>Leave your name and a phone or email. Someone will follow up — no pressure.</div>
-<form id=leadf onsubmit="return leadSubmit(event)" style="display:grid;gap:8px;margin-top:10px">
-<input type=hidden name=_subject value="[DPA Finder site] MN DPA Finder lead"><input type=hidden name=channel value="website"><input type=hidden name=source value="real-estate-radio"><input type=hidden name=matches value="${MATCH.join('; ').replace(/"/g,'')}">
-<input name=name required placeholder="Your name" autocomplete=name style="padding:11px;border:1px solid #ccc;border-radius:10px;font-size:16px">
-<input name=contact required placeholder="Phone or email" autocomplete=email style="padding:11px;border:1px solid #ccc;border-radius:10px;font-size:16px">
-<textarea name=note rows=2 maxlength=500 placeholder="Short note (optional)" style="padding:11px;border:1px solid #ccc;border-radius:10px;font-size:16px;font-family:inherit"></textarea>
-<label class=sm style="display:flex;gap:8px;align-items:center"><input type=checkbox name=heard_on_radio value=yes> Heard on Real Estate Radio</label>
-<button type=submit class=lo style="border:0;cursor:pointer;width:100%;margin:4px 0 0">Get help</button></form>
-<div id=leadok hidden style="padding:14px;background:#eafaf1;border-radius:10px;margin-top:10px"><b>Thanks — you're all set.</b><div class=sm>We got your info and someone will reach out soon.</div></div>
-<div style="border-top:1px solid #eee;margin-top:14px;padding-top:12px"><div class=sm style="margin-bottom:6px"><b>Your Real Estate Radio hosts</b> · <a href="https://www.mytalk1071.com/podcasts/real-estate-radio/" target=_blank rel=noopener>Show page</a></div>
-<div class=sm><b>Eric Redlinger</b>, Coldwell Banker<br><a href="mailto:epredlinger@cbburnet.com" onclick="window.dpaTrack&&dpaTrack('host_email_eric')">epredlinger@cbburnet.com</a> · <a href="tel:+16122291130" onclick="window.dpaTrack&&dpaTrack('host_call_eric')">(612) 229-1130</a></div>
-<div class=sm style="margin-top:6px"><b>Mark Duevel</b>, Coldwell Banker<br><a href="mailto:mjduevel@cbburnet.com" onclick="window.dpaTrack&&dpaTrack('host_email_mark')">mjduevel@cbburnet.com</a> · <a href="tel:+16129637128" onclick="window.dpaTrack&&dpaTrack('host_call_mark')">(612) 963-7128</a></div></div></div>`;
- h+=`<div class="c" style="text-align:center;margin-top:12px"><b>Questions? Talk with Real Estate Radio</b><div class=sm>Text Eric or email Eric &amp; Mark. Texting is easiest.</div><a class=lo onclick="window.dpaTrack&&dpaTrack('cta_text')" href="sms:6122291130?&body=${encodeURIComponent('Hi Eric — [DPA Finder site] I used the MN DPA Finder website quiz and have a question.')}">Text Eric</a><a class=lo style="background:#fff;color:#0a5;border:2px solid #0a5" onclick="window.dpaTrack&&dpaTrack('cta_email')" href="${mailto()}">Email Eric &amp; Mark</a><div class=sm style="margin-top:6px;font-size:11px;color:#888">Mortgage questions: Alex Carr · Associated Bank · NMLS #2235708</div></div>
+ h+=`<div class="c" style="text-align:center;margin-top:18px"><b>Talk to Alex</b><div class=sm>Questions about these programs? Text or call. Texting is easiest.</div><a class=lo onclick="window.dpaTrack&&dpaTrack('cta_text')" href="sms:6124773614?&body=${encodeURIComponent('Hi Alex — [DPA Finder site] I used the MN DPA Finder website quiz and have a question.')}">Text Alex · 612-477-3614</a><a class=lo style="background:#fff;color:#0a5;border:2px solid #0a5" href="tel:+16513061775">Call the office · 651-306-1775</a><div class=sm style="margin-top:8px">Alex Carr, AVP, CRA Mortgage Loan Officer<br>Associated Bank · NMLS #2235708<br>Cell/text 612-477-3614 · Office 651-306-1775</div><div class=sm style="margin-top:6px">Educational only. Not a commitment to lend.</div></div>
  <h3>FAQ</h3><details class=faq><summary>HUD AMI vs. program limits</summary><p>Some programs use HUD Area Median Income (AMI) percentages that vary by county and household size (e.g., 80% AMI for a 4-person Twin Cities household is $105,200 for FY2026, per HUD). Others, like Minnesota Housing, set their own limits by area and household size.</p></details><details class=faq><summary>Qualifying vs. household income</summary><p>Always use gross (before-tax) income. Qualifying income is what a lender counts from people on the loan (W-2 pay, steady overtime/bonus, self-employment per tax returns); household income is all adults 18+ living in the home, even if not on the loan. Example: you $60k + spouse not on loan $30k + adult child $15k = qualifying $60k, household $105k.</p></details><details class=faq><summary>Who is a first-time buyer?</summary><p>Generally someone who hasn't owned a home in the last 3 years (Minnesota Housing, FirstGenDPA.org).</p></details><details class=faq><summary>Who is a first-generation buyer?</summary><p>You (and co-borrowers) have never owned a home, and your parents or guardians never owned one or lost it to foreclosure (FirstGenDPA.org, Washington County CDA).</p></details><details class=faq><summary>What is homebuyer education?</summary><p>A class on budgeting, credit, and the buying process. Most programs accept Home Stretch or Framework; find classes at hocmn.org. Some, like the First-Gen Fund, require it before you sign a purchase agreement.</p></details><details class=faq><summary>Can I combine programs?</summary><p>Often, yes. A Can be combined badge means that program may work with another one that fits you. Minnesota Housing lets you use only one of MPL, DPL, or DPL+ at a time. Confirm the mix with a lender.</p></details><details class=faq><summary>What if a program isn't a fit right now?</summary><p>Funding changes. The MN DPA Update is a short email when something changes, so you can plan your purchase. A lender can also walk through other options with you.</p></details><details class=faq><summary>Grant vs. deferred vs. forgivable</summary><p>A grant is never repaid. A deferred loan has no monthly payment but is repaid when you sell, refinance, or pay off the mortgage. A forgivable loan shrinks each year you stay (e.g., the First-Gen Fund forgives 20% per year over 5 years).</p></details><div class=foot><p>Educational tool only. Not a loan application, pre-approval, or commitment to lend. Program terms, income limits and funding change often; confirm with the program administrator or a lender. Results are estimates based on the information you enter.</p><p>Not affiliated with or endorsed by Minnesota Housing, HUD, FFIEC, or the listed program administrators.</p><p>Privacy: your quiz answers stay on your device (if site analytics are on, only anonymous visit counts and quiz start/finish/contact-click events are recorded); the address check sends only the address to the U.S. Census Bureau.</p><p><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" style="vertical-align:middle"><path d="M16 3 2 13h4v15h20V13h4z" fill="none" stroke="#555" stroke-width="2"/><rect x="10" y="16" width="12" height="2.5" fill="#555"/><rect x="10" y="21" width="12" height="2.5" fill="#555"/></svg> Equal Housing Opportunity</p></div><div class=nav><button class=b onclick="restart()">Start over</button></div>`;
  document.getElementById('s').innerHTML=h;document.getElementById('pb').style.width='100%';window.scrollTo(0,0);}
 const qs=new URLSearchParams(location.search);if(qs.get('demo')){if(qs.get('addr'))setTimeout(()=>{document.getElementById('addr').value=qs.get('addr');lookupAddr()},300);Object.assign(A,{hh:3,qual:90000,hhinc:98000,credit:700,ft:true,fg:false,rent:1500,pay:2100,edu:true,areas:["Hennepin County","Minneapolis","Rochester"]});i=qs.get('demo')=='q'?Q.length-1:Q.length;if(qs.get('ft')=='n')A.ft=false;if(qs.get('area'))A.areas=[qs.get('area')];if(qs.get('demo')!=='q'){home.hidden=true;app.hidden=false;}}
@@ -336,7 +315,7 @@ show();</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.
    <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
    <button type="submit">Keep me posted</button>
   </form>
-  <div id="dpa-pending" class="dpa-pending" hidden>The MN DPA Update signup isn't switched on yet. You can still <a href="sms:6122291130?&amp;body=Hi%20Eric%20%E2%80%94%20%5BDPA%20Finder%20site%5D%20Please%20keep%20me%20posted%20on%20the%20MN%20DPA%20Update.">text Eric</a> and he'll help you plan your purchase.</div>
+  <div id="dpa-pending" class="dpa-pending" hidden>The MN DPA Update signup isn't switched on yet. You can still <a href="sms:6124773614?&amp;body=Hi%20Alex%20%E2%80%94%20%5BDPA%20Finder%20site%5D%20Please%20keep%20me%20posted%20on%20the%20MN%20DPA%20Update.">text Alex</a> at 612-477-3614.</div>
   <div id="dpa-msg" role="status"></div>
   <small>Educational updates only — not advice. Reply stop to unsubscribe.</small>
  </div>
@@ -358,17 +337,16 @@ document.getElementById('dpa-up-form').addEventListener('submit',async function(
   else{m.style.color='#b22';m.textContent='Something went wrong. Please try again.';}}
  catch(err){m.style.color='#b22';m.textContent='Something went wrong. Please try again.';}});
 </script>
-<button type="button" id="rer-side" onclick="openSponsor()">Sponsor</button>
+<button type="button" id="rer-side" onclick="openSponsor()">Talk to Alex</button>
 <div id="rer-modal" onclick="if(event.target==this)closeSponsor()" role="dialog" aria-modal="true" aria-labelledby="rer-title">
  <div class="box rer-pop">
   <button type="button" id="rer-x" aria-label="Close" onclick="closeSponsor()">×</button>
-  <p class="kicker">Sponsor</p>
-  <h3 id="rer-title">Real Estate Radio</h3>
-  <img src="rer-show.png" alt="Real Estate Radio on myTalk 107.1">
-  <p>A sponsor of this page. Hosts Eric Redlinger and Mark Duevel on myTalk 107.1.</p>
-  <a class="step-btn" onclick="window.dpaTrack&&dpaTrack('cta_text')" href="sms:6122291130?&body=Hi%20Eric%20%E2%80%94%20%5BDPA%20Finder%20site%5D%20I%20heard%20Real%20Estate%20Radio%20and%20have%20a%20question.">Text Eric</a>
-  <a class="textlink" onclick="window.dpaTrack&&dpaTrack('cta_email')" href="mailto:epredlinger@cbburnet.com,mjduevel@cbburnet.com?subject=%5BDPA%20Finder%20site%5D%20Real%20Estate%20Radio&amp;body=Hi%20Eric%20and%20Mark%2C%0A%0A%5BDPA%20Finder%20site%5D%20I%20heard%20Real%20Estate%20Radio%20and%20have%20a%20question.%0A">Email Eric &amp; Mark</a>
-  <p class="sm" style="margin-top:12px"><a href="https://www.mytalk1071.com/podcasts/real-estate-radio/" target="_blank" rel="noopener">Listen to the show</a></p>
+  <p class="kicker">Mortgage questions</p>
+  <h3 id="rer-title">Talk to Alex</h3>
+  <p>Alex Carr, AVP, CRA Mortgage Loan Officer, Associated Bank. NMLS #2235708.</p>
+  <a class="step-btn" onclick="window.dpaTrack&&dpaTrack('cta_text')" href="sms:6124773614?&body=Hi%20Alex%20%E2%80%94%20%5BDPA%20Finder%20site%5D%20I%20have%20a%20question%20about%20down%20payment%20help.">Text Alex · 612-477-3614</a>
+  <p class="sm" style="margin-top:10px">Cell/text <a href="sms:6124773614">612-477-3614</a> · Office <a href="tel:+16513061775">651-306-1775</a></p>
+  <p class="sm">Educational information only. Not a commitment to lend.</p>
  </div>
 </div>
 </body></html>
