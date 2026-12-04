@@ -140,4 +140,76 @@ window.openAnyMap=function(){ensure();sel=null;view='state';const wrap=document.
  modal.querySelectorAll('.am-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v==='state'));
  paint();panel();modal.classList.add('open');document.body.style.overflow='hidden';modal.scrollTop=0;window.dpaTrack&&dpaTrack('anywhere_map_open');};
 window.closeAnyMap=function(){if(!modal)return;modal.classList.remove('open');document.body.style.overflow='';};
+
+/* Home page availability map. Same shapes and geography. Not filtered by quiz answers. */
+function fundBucket(p,st){const r=RULES[p.name]||{};
+ if(r.closed||st(p.funding_status)[1]==='Closed')return 'x';
+ return st(p.funding_status)[1]==='Open'?'o':'l';}
+function amtOf(p){if(isPathP(p))return '$10,000';
+ if(!p.assistance_amount||p.assistance_amount==='not stated')return 'Amount varies';
+ return p.assistance_amount.split(' (')[0].split(';')[0];}
+const escH=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const STATUS={o:'Funds available',l:'Limited',x:'No current assistance'};
+function quizKey(place){if(typeof AREAS==='undefined')return '';
+ const keys=AREAS.flatMap(g=>g.a.map(a=>a.k));
+ return keys.includes(place.label)?place.label:'';}
+window.mountHomeMap=function(root,programs,st){if(!root||!programs)return;
+ let view='metro',sel=null;
+ root.innerHTML=SVG;root.classList.add('z');
+ const svg=root.querySelector('svg');svg.setAttribute('viewBox','225 395 100 115');
+ const indexed=programs.map(p=>({p,status:fundBucket(p,st),geo:geoOf(p)}));
+ function colorOf(items){if(items.some(x=>x.status==='o'))return 'o';if(items.some(x=>x.status==='l'))return 'l';return '';}
+ function countyItems(key){return indexed.filter(x=>x.geo.counties.includes(key));}
+ function cityItems(key){return indexed.filter(x=>x.geo.cities.includes(key));}
+ function placeMeta(k){if(k[0]==='c'){const key=k.slice(2);return {type:'c',key,label:tc(key)+' County',items:countyItems(key)};}
+  const key=k.slice(2),ci=CITY[key];return {type:'t',key,label:ci?ci.label:tc(key),county:ci?ci.county:'',items:cityItems(key)};}
+ function paint(){const z=view==='metro';
+  svg.querySelectorAll('.mc').forEach(p=>{const items=countyItems(p.dataset.county),col=colorOf(items);
+   p.classList.remove('o','l','sel');if(col)p.classList.add(col);if(sel==='c:'+p.dataset.county)p.classList.add('sel');
+   p.setAttribute('tabindex','0');p.setAttribute('role','button');
+   const n=items.filter(x=>x.status!=='x').length;
+   p.setAttribute('aria-label',p.dataset.name+' County. '+(n?n+' program'+(n==1?'':'s')+' with current assistance':'No current local assistance')+'. I want to live here.');
+  });
+  const g=svg.querySelector('#mn-dots');g.innerHTML='';const r=z?2.3:5.2;
+  Object.keys(CITY).forEach(key=>{const items=cityItems(key);if(!items.length)return;const ci=CITY[key],col=colorOf(items)||'x';
+   const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+   c.setAttribute('cx',ci.xy[0]);c.setAttribute('cy',ci.xy[1]);c.setAttribute('r',r);
+   c.setAttribute('class','dot '+col+(sel==='t:'+key?' sel':''));
+   c.setAttribute('tabindex','0');c.setAttribute('role','button');c.dataset.key='t:'+key;
+   c.setAttribute('aria-label',ci.label+'. '+(items.filter(x=>x.status!=='x').length?items.filter(x=>x.status!=='x').length+' with current assistance':'No current local assistance')+'. I want to live here.');
+   g.appendChild(c);
+   if(z||key==='duluth'||key==='st. cloud'){const t=document.createElementNS('http://www.w3.org/2000/svg','text');
+    const off=z?{'shoreview':[2.6,-1.6],'minneapolis':[-2.8,1.6],'st paul':[-1.5,2.8],'woodbury':[2.6,1.4],'northfield':[2.6,1.2]}[key]||[2.6,1]:[7,3];
+    t.setAttribute('x',ci.xy[0]+off[0]);t.setAttribute('y',ci.xy[1]+off[1]);if(z&&(key==='minneapolis'||key==='st paul'))t.setAttribute('text-anchor','end');t.textContent=ci.label;g.appendChild(t);}});}
+ function row(x){const p=x.p;return `<div class=hp-row><b>${escH(isPathP(p)?'PATH Grant (Associated Bank)':p.name)}</b> <span class="st ${x.status}">${STATUS[x.status]}</span><div class=amt>${escH(amtOf(p))}</div><div class=sm>Last checked ${escH(p.date_checked)}</div></div>`;}
+ function showPanel(){const box=document.getElementById('home-panel');if(!box)return;
+  if(!sel){box.innerHTML='<p class=sm>Tap a county or a city dot. That means “I want to live here.”</p>';return;}
+  const s=placeMeta(sel);
+  const live=s.items.filter(x=>x.status!=='x'),closed=s.items.filter(x=>x.status==='x');
+  let extra=[];
+  if(s.type==='t'&&s.county){extra=countyItems(s.county).filter(x=>{const r=RULES[x.p.name]||{};const ex=(r.exclCities||[]).map(normName);return !ex.includes(normName(s.key))&&!s.items.some(i=>i.p===x.p);});}
+  const state=indexed.filter(x=>!x.geo.cities.length&&!x.geo.counties.length&&x.status!=='x');
+  const key=quizKey(s);
+  const sms='sms:6124773614?&body='+encodeURIComponent('Hi Alex — [DPA Finder site] I want to live in '+s.label+' and have a question about down payment help.');
+  let h=`<h2>${escH(s.label)}</h2><p class=sm>You picked this place. These are programs that list it. Qualifying still depends on income, credit, and each program’s rules.</p>`;
+  h+=live.length?live.map(row).join(''):'<p class=sm>No local program on this list has current assistance here.</p>';
+  if(closed.length)h+=`<p class=sm style="margin-top:8px">No current assistance</p>`+closed.map(row).join('');
+  if(extra.length)h+=`<p class=sm style="margin-top:8px">County programs that may also apply</p>`+extra.map(row).join('');
+  h+=`<div class=place-actions>
+   <button type=button class=primary onclick="go(1)">Find a class</button>
+   <button type=button class=secondary onclick="startHere('${escH(key)}')">Take the quiz</button>
+   <a class=primary href="${sms}">Talk to a lender</a>
+  </div>`;
+  if(!key)h+=`<p class=sm>The quiz does not have ${escH(s.label)} as a shortcut, so it will not preselect a place.</p>`;
+  else h+=`<p class=sm>Take the quiz starts with ${escH(key)} selected.</p>`;
+  h+=`<details class=hp-state><summary>Statewide programs that also apply (${state.length})</summary>`+(state.length?state.map(row).join(''):'<p class=sm>None with current assistance.</p>')+`</details>`;
+  box.innerHTML=h;}
+ function select(k){sel=k;paint();showPanel();const box=document.getElementById('home-panel');box&&box.scrollIntoView&&box.scrollIntoView({block:'nearest',behavior:'smooth'});}
+ root.onclick=e=>{const t=e.target.closest('.mc,.dot');if(!t)return;select(t.classList.contains('dot')?t.dataset.key:'c:'+t.dataset.county);};
+ root.onkeydown=e=>{if(e.key!=='Enter'&&e.key!==' ')return;const t=e.target.closest&&e.target.closest('.mc,.dot');if(!t)return;e.preventDefault();select(t.classList.contains('dot')?t.dataset.key:'c:'+t.dataset.county);};
+ const tabs=document.getElementById('zoomtabs');
+ if(tabs)tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v==='state'?'state':'metro';
+  root.classList.toggle('z',view==='metro');svg.setAttribute('viewBox',view==='metro'?'225 395 100 115':'0 0 520 600');
+  tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));paint();});
+ paint();showPanel();};
 })();

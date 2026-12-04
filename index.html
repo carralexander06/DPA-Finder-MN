@@ -26,6 +26,34 @@ h2{font-size:23px;letter-spacing:-.01em}
 .tabs .hm{margin-left:auto;background:transparent;color:#1f4f5c;font-weight:600}
 .c,.opt{border-radius:12px}.opt:hover{border-color:#9fd8bb}
 #home{text-align:center}
+.avail{text-align:left;margin:0 0 22px}
+.avail h1{font-size:clamp(26px,6vw,34px);line-height:1.15;margin:4px 0 8px;color:#12343d;text-align:center}
+.avail .lead{text-align:center;color:#3d5559;font-size:15px;margin:0 auto 12px;max-width:38em}
+.zoomtabs{display:flex;gap:8px;margin:0 0 8px}
+.zoomtabs button{flex:1;background:#eef3f4;color:#12343d;border-radius:10px;padding:12px 8px;font-weight:700;min-height:44px}
+.zoomtabs button.on{background:#0a5;color:#fff}
+#home-map svg{width:100%;height:auto;max-height:68vh;display:block;background:#f4f7f5;border-radius:12px;touch-action:manipulation}
+#home-map .mc{fill:#c5cdc8;stroke:#fff;stroke-width:.7;stroke-linejoin:round;cursor:pointer}
+#home-map.z .mc{stroke-width:.28}
+#home-map .mc.o{fill:#18a558}#home-map .mc.l{fill:#e0b000}
+#home-map .mc.o.sel,#home-map .mc.o:hover{fill:#0c7a3e}#home-map .mc.l.sel,#home-map .mc.l:hover{fill:#a88400}
+#home-map .mc.sel{stroke:#17332c;stroke-width:1.6}#home-map.z .mc.sel{stroke-width:.55}
+#home-map .dot{stroke:#fff;stroke-width:1.5;cursor:pointer}#home-map.z .dot{stroke-width:.7}
+#home-map .dot.o{fill:#0c7a3e}#home-map .dot.l{fill:#a88400}#home-map .dot.x{fill:#7d8883}
+#home-map .dot.sel{stroke:#17332c}
+#home-map text{font:600 9px system-ui,sans-serif;fill:#17332c;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:2.5px}
+#home-map.z text{font-size:3.2px;stroke-width:.9px}
+.avail-leg{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:#334;margin:8px 2px 4px}
+.avail-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#home-panel{background:#fff;border:1px solid #e1ecea;border-radius:14px;padding:14px;margin-top:10px}
+#home-panel h2{font-size:20px;margin:0 0 4px;text-align:left}
+.hp-row{border-top:1px solid #eee;padding:10px 0}.hp-row b{font-size:15px}
+.place-actions{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.place-actions a,.place-actions button{flex:none;width:100%;display:block;text-align:center;text-decoration:none;border-radius:10px;padding:14px;font-weight:700;font-size:16px;min-height:48px}
+.place-actions .primary{background:#0a5;color:#fff;border:0}
+.place-actions .secondary{background:#fff;color:#0a5;border:2px solid #0a5}
+details.hp-state{margin-top:12px;font-size:14px}
+.steps-jump{display:block;margin:4px auto 0;background:transparent;color:#1f4f5c;font-weight:700;text-decoration:underline}
 .hero-k{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1f4f5c;background:#e3f1f3;padding:6px 14px;border-radius:999px}
 .hero-t{font-size:clamp(30px,5vw,44px);line-height:1.1;letter-spacing:-.02em;margin:18px auto 12px;max-width:620px;color:#12343d}
 .hero-t span{color:#0a5}
@@ -92,8 +120,19 @@ else if(p==='plausible'){window.plausible=window.plausible||function(){(plausibl
 else if(p==='goatcounter'){L('https://gc.zgo.at/count.js',{'data-goatcounter':'https://'+encodeURIComponent(id)+'.goatcounter.com/count'})}
 window.dpaTrack=function(ev,props){try{if(p==='ga4'&&window.gtag)gtag('event',ev,props||{});else if(p==='plausible'&&window.plausible)plausible(ev,{props:props||{}});else if(p==='goatcounter'&&window.goatcounter&&goatcounter.count)goatcounter.count({path:'event-'+ev,title:ev,event:true})}catch(e){}}})();
 </script></head><body><div class=w>
-<div id=home><div class=hero-k><svg width="38" height="14" viewBox="0 0 38 14" aria-hidden="true"><path fill="#1f4f5c" d="M0 14V9h4V6h3v3h3V3h2V0h1v3h2v11h2V7h3v7h3V4l2-3 2 3v10h3V8h3v6z"/></svg>Minnesota · Twin Cities metro</div>
-<h1 class=hero-t>MN Down Payment <span>Assistance</span> Finder</h1>
+<div id=home><section class=avail aria-labelledby=avail-title>
+<h1 id=avail-title>Where assistance is listed</h1>
+<p class=lead>The map opens on the Twin Cities, where most of these programs are. Green has funds available. Amber is limited or needs a check. Gray has no current local assistance. Tap a place you want to live.</p>
+<div class=zoomtabs id=zoomtabs>
+<button type=button data-v=metro class=on>Twin Cities</button>
+<button type=button data-v=state>All of Minnesota</button>
+</div>
+<div id=home-map role=group aria-label="Map of Minnesota. Twin Cities view."></div>
+<div class=avail-leg><span><i style="background:#18a558"></i>Funds available</span><span><i style="background:#e0b000"></i>Limited</span><span><i style="background:#c5cdc8"></i>No current assistance</span></div>
+<div id=home-panel><p class=sm>Tap a county or a city dot. That means “I want to live here.”</p></div>
+</section>
+<div class=hero-k><svg width="38" height="14" viewBox="0 0 38 14" aria-hidden="true"><path fill="#1f4f5c" d="M0 14V9h4V6h3v3h3V3h2V0h1v3h2v11h2V7h3v7h3V4l2-3 2 3v10h3V8h3v6z"/></svg>Minnesota · Twin Cities metro</div>
+<h2 class=hero-t>Or start with the 1-2-3 steps</h2>
 <p class=hero-s>Down payment help is out there in Minnesota. Here's the order that actually works.</p>
 <a class=bingo-link href="bingo/">Free homebuyer class Nov 14 →</a>
 <div class=steps>
@@ -150,7 +189,8 @@ function show(){const s=document.getElementById('s');document.getElementById('pb
  else if(q.type=="multi")h+=AREAS.map(g=>(g.g?`<div class=grp>${g.g}</div>`:'')+g.a.map(a=>`<label class="opt ${A.areas.includes(a.k)?'on':''}" onclick="tg('${a.k}',this)">${a.k}</label>`).join('')).join('');
  else h+=q.o.map((o,j)=>`<div class="opt ${A[q.id+'_i']===j?'on':''}" onclick="pick(${j})">${o[0]}</div>`).join('');
  h+=`<div class=nav>${i?'<button class=b onclick="i--;show()">Back</button>':''}${q.o?'':'<button onclick=nxt()>'+(i==Q.length-1?'See my programs':'Next')+'</button>'}</div>`;s.innerHTML=h;}
-function restart(){for(const k in A)delete A[k];A.areas=[];i=0;show();}
+function restart(){const keep=window.PRESET_AREA||'';for(const k in A)delete A[k];A.areas=keep?[keep]:[];i=0;show();}
+window.startHere=function(key){window.PRESET_AREA=key||'';for(const k in A)delete A[k];A.areas=key?[key]:[];i=0;go(0);show();};
 function pick(j){const q=Q[i];A[q.id]=q.o[j][1];A[q.id+'_i']=j;i++;show();}
 function tg(k,el){const x=A.areas.indexOf(k);x<0?A.areas.push(k):A.areas.splice(x,1);el.classList.toggle('on');}
 function nxt(){const q=Q[i];if(q.type=="num"){const raw=document.getElementById('in').value,v=+raw;if(raw===''||(!v&&!q.zero))return;A[q.id]=v;}else if(!A.areas.length)return;i++;show();}
@@ -299,7 +339,7 @@ function results(){MATCH=[];const hr=undefined,price=undefined;
  <h3>FAQ</h3><details class=faq><summary>HUD AMI vs. program limits</summary><p>Some programs use HUD Area Median Income (AMI) percentages that vary by county and household size (e.g., 80% AMI for a 4-person Twin Cities household is $105,200 for FY2026, per HUD). Others, like Minnesota Housing, set their own limits by area and household size.</p></details><details class=faq><summary>Qualifying vs. household income</summary><p>Always use gross (before-tax) income. Qualifying income is what a lender counts from people on the loan (W-2 pay, steady overtime/bonus, self-employment per tax returns); household income is all adults 18+ living in the home, even if not on the loan. Example: you $60k + spouse not on loan $30k + adult child $15k = qualifying $60k, household $105k.</p></details><details class=faq><summary>Who is a first-time buyer?</summary><p>Generally someone who hasn't owned a home in the last 3 years (Minnesota Housing, FirstGenDPA.org).</p></details><details class=faq><summary>Who is a first-generation buyer?</summary><p>You (and co-borrowers) have never owned a home, and your parents or guardians never owned one or lost it to foreclosure (FirstGenDPA.org, Washington County CDA).</p></details><details class=faq><summary>What is homebuyer education?</summary><p>A class on budgeting, credit, and the buying process. Most programs accept Home Stretch or Framework; find classes at hocmn.org. Some, like the First-Gen Fund, require it before you sign a purchase agreement.</p></details><details class=faq><summary>Can I combine programs?</summary><p>Often, yes. A Can be combined badge means that program may work with another one that fits you. Minnesota Housing lets you use only one of MPL, DPL, or DPL+ at a time. Confirm the mix with a lender.</p></details><details class=faq><summary>What if a program isn't a fit right now?</summary><p>Funding changes. The MN DPA Update is a short email when something changes, so you can plan your purchase. A lender can also walk through other options with you.</p></details><details class=faq><summary>Grant vs. deferred vs. forgivable</summary><p>A grant is never repaid. A deferred loan has no monthly payment but is repaid when you sell, refinance, or pay off the mortgage. A forgivable loan shrinks each year you stay (e.g., the First-Gen Fund forgives 20% per year over 5 years).</p></details><div class=foot><p>Educational tool only. Not a loan application, pre-approval, or commitment to lend. Program terms, income limits and funding change often; confirm with the program administrator or a lender. Results are estimates based on the information you enter.</p><p>Not affiliated with or endorsed by Minnesota Housing, HUD, FFIEC, or the listed program administrators.</p><p>Privacy: your quiz answers stay on your device (if site analytics are on, only anonymous visit counts and quiz start/finish/contact-click events are recorded); the address check sends only the address to the U.S. Census Bureau.</p><p><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" style="vertical-align:middle"><path d="M16 3 2 13h4v15h20V13h4z" fill="none" stroke="#555" stroke-width="2"/><rect x="10" y="16" width="12" height="2.5" fill="#555"/><rect x="10" y="21" width="12" height="2.5" fill="#555"/></svg> Equal Housing Opportunity</p></div><div class=nav><button class=b onclick="restart()">Start over</button></div>`;
  document.getElementById('s').innerHTML=h;document.getElementById('pb').style.width='100%';window.scrollTo(0,0);}
 const qs=new URLSearchParams(location.search);if(qs.get('demo')){if(qs.get('addr'))setTimeout(()=>{document.getElementById('addr').value=qs.get('addr');lookupAddr()},300);Object.assign(A,{hh:3,qual:90000,hhinc:98000,credit:700,ft:true,fg:false,rent:1500,pay:2100,edu:true,areas:["Hennepin County","Minneapolis","Rochester"]});i=qs.get('demo')=='q'?Q.length-1:Q.length;if(qs.get('ft')=='n')A.ft=false;if(qs.get('area'))A.areas=[qs.get('area')];if(qs.get('demo')!=='q'){home.hidden=true;app.hidden=false;}}
-show();</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script><script>function tab(i){document.getElementById("quizTab").hidden=!!i;document.getElementById("classTab").hidden=!i;tq.classList.toggle("on",!i);tc.classList.toggle("on",!!i);scrollTo(0,0)}if(location.hash=="#classes")tab(1)</script><script>(function(){var t=function(e,p){window.dpaTrack&&dpaTrack(e,p)};var g=window.go;if(g)window.go=function(i){t(i?'tab_classes':'quiz_start');return g.apply(this,arguments)};var tb=window.tab;if(tb)window.tab=function(i){return tb.apply(this,arguments)};document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#tc'))t('tab_classes')});var r=window.results;if(r)window.results=function(){var o=r.apply(this,arguments);try{t('quiz_complete',{matches:(window.MATCH||[]).length})}catch(e){}return o}})();</script>
+show();if(window.mountHomeMap)mountHomeMap(document.getElementById('home-map'),PROGRAMS,st);</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script><script>function tab(i){document.getElementById("quizTab").hidden=!!i;document.getElementById("classTab").hidden=!i;tq.classList.toggle("on",!i);tc.classList.toggle("on",!!i);scrollTo(0,0)}if(location.hash=="#classes")tab(1)</script><script>(function(){var t=function(e,p){window.dpaTrack&&dpaTrack(e,p)};var g=window.go;if(g)window.go=function(i){t(i?'tab_classes':'quiz_start');return g.apply(this,arguments)};var tb=window.tab;if(tb)window.tab=function(i){return tb.apply(this,arguments)};document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#tc'))t('tab_classes')});var r=window.results;if(r)window.results=function(){var o=r.apply(this,arguments);try{t('quiz_complete',{matches:(window.MATCH||[]).length})}catch(e){}return o}})();</script>
 <button type="button" id="dpa-side" onclick="openDpaUpdate()">Get DPA updates</button>
 <div id="dpa-modal" onclick="if(event.target==this)closeDpaUpdate()" role="dialog" aria-modal="true" aria-labelledby="dpa-up-title">
  <div class="box dpa-up">
