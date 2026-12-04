@@ -91,13 +91,13 @@ h3.gh{margin:18px 0 4px}
 let modal,sel=null,view='state';
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 function ensure(){if(modal)return;modal=el('div');modal.id='am-modal';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','am-title');
- modal.innerHTML=`<div class=am-box><button type=button class=am-x aria-label="Close">×</button><h3 id=am-title>Where can I get help?</h3>
+ modal.innerHTML=`<div class=am-box><button type=button class=am-x aria-label="Close">×</button>${window.skylineBar?skylineBar():''}<h3 id=am-title>Where can I get help?</h3>
  <div class=sm>Tap where you want to live.</div>
  <div class=am-tabs><button type=button data-v=state class=on>All of Minnesota</button><button type=button data-v=metro>Twin Cities</button></div>
  <div id=am-map></div>
  <div class=am-leg><span><i style="background:#18a558"></i>Money available</span><span><i style="background:#f0c33c"></i>Running low</span><span><i style="background:#e3e8e5"></i>None right now</span></div>
  <div id=am-panel></div>
- <div class=am-note>Not a loan offer.</div></div>`;
+ <div class=am-note>Not a loan offer. Equal Housing Opportunity.</div></div>`;
  document.body.appendChild(modal);
  modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('.am-x'))closeAnyMap();});
  modal.querySelector('.am-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)});
@@ -201,7 +201,7 @@ window.mountHomeMap=function(root,programs,st){if(!root||!programs)return;
   </div>`;
   h+=`<details class=hp-state><summary>Help anywhere in Minnesota</summary>`+(state.length?state.map(row).join(''):'<p>None right now.</p>')+`</details>`;
   box.innerHTML=h;}
- function select(k){sel=k;paint();showPanel();const box=document.getElementById('home-panel');box&&box.scrollIntoView&&box.scrollIntoView({block:'nearest',behavior:'smooth'});}
+ function select(k){sel=k;paint();const meta=placeMeta(k);if(window.openHelper){openHelper(meta);return;}showPanel();}
  root.onclick=e=>{const t=e.target.closest('.mc,.dot');if(!t)return;select(t.classList.contains('dot')?t.dataset.key:'c:'+t.dataset.county);};
  root.onkeydown=e=>{if(e.key!=='Enter'&&e.key!==' ')return;const t=e.target.closest&&e.target.closest('.mc,.dot');if(!t)return;e.preventDefault();select(t.classList.contains('dot')?t.dataset.key:'c:'+t.dataset.county);};
  const tabs=document.getElementById('zoomtabs');
