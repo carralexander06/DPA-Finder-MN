@@ -15,3 +15,7 @@ The Nov 14, 2026 HomeBuyer BINGO & Bites page is at `/bingo/`. It reads the same
 Published with GitHub Pages from the root of `main`:
 
 https://carralexander06.github.io/DPA-Finder-MN/
+
+## Workshop preview: "Anywhere in Minnesota" results + map pop-up (not published)
+
+Branch `workshop/anywhere-mn-map`. When someone picks **Anywhere in Minnesota**, the quiz now checks every program against the places that program covers (each county or city it lists) instead of a blank location, so county and city programs show up. Results are split into **Funds available now**, **Limited or unconfirmed funds**, and a collapsed **Currently out of funds** list. Each result says where the home has to be. A **See it on a map** button opens a pop-up with a county map (inline SVG, no API keys) colored by status; tap a county or city dot for program, amount, status, and last-checked date. Code is in `anywhere-map.js`. Funding statuses in `programs.json` are untouched.
