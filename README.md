@@ -19,3 +19,7 @@ https://carralexander06.github.io/DPA-Finder-MN/
 ## Anywhere in Minnesota results and map
 
 When someone picks **Anywhere in Minnesota**, the quiz checks every program against the places that program covers (each county or city it lists) instead of a blank location, so county and city programs show up. Results are split into **Funds available now**, **Limited or unconfirmed funds**, and a collapsed **Currently out of funds** list. Each result says where the home has to be. A **See it on a map** button opens a pop-up with a county map (inline SVG, no API keys) colored by status; tap a county or city dot for program, amount, status, and last-checked date. Code is in `anywhere-map.js`. Funding statuses in `programs.json` are untouched.
+
+## Preview: map-first homepage (not published)
+
+Branch `workshop/map-homepage` is a draft only. The home page leads with the same county map, opened on the Twin Cities, with a control for all of Minnesota. Green means funds available, amber means limited, and gray means no current local assistance. Tapping a place lists the programs that name it, then offers Find a class, Take the quiz (with that place preselected when the quiz has it), and Talk to a lender. Do not merge this branch.

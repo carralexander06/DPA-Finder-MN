@@ -29,21 +29,21 @@ window.anyArea=function(p,a){const r=RULES[p.name]||{};
 
 /* where must the home be? */
 const WHERE={
- "Southern Ridge Twin Homes DPA":"Home must be in the Southern Ridge Twin Homes development, south St. Cloud (Stearns County).",
- "One Roof Essentia Hillside Incentive Program (HHIP)":"Home must be in Duluth's Central Hillside neighborhood.",
- "One Roof Impact DPA":"Home must be in One Roof's service area (Duluth area). Confirm the boundary with One Roof.",
- "First Homes (Rochester) community land trust":"Home must be a First Homes land-trust home in Rochester / Olmsted County.",
- "City of Woodbury First-Time Homeownership Program":"Home must be in the City of Woodbury (Washington County).",
- "First-Generation Homebuyers Community DPA Fund":"Any Minnesota home (buyer must be a Minnesota resident).",
- "Associated Bank PATH Grant":"Home must be in Anoka, Chisago, Dakota, Hennepin, Ramsey, Scott, Washington, Olmsted or Goodhue County. First-time buyers under the 80% limit qualify anywhere in those counties; others need a home in a low-to-moderate income census tract."};
+ "Southern Ridge Twin Homes DPA":"The home has to be in Southern Ridge Twin Homes, south St. Cloud.",
+ "One Roof Essentia Hillside Incentive Program (HHIP)":"The home has to be in Duluth's Central Hillside.",
+ "One Roof Impact DPA":"The home has to be in the Duluth area.",
+ "First Homes (Rochester) community land trust":"The home has to be a First Homes house in Rochester.",
+ "City of Woodbury First-Time Homeownership Program":"The home has to be in Woodbury.",
+ "First-Generation Homebuyers Community DPA Fund":"Any Minnesota home. You must live in Minnesota.",
+ "Associated Bank PATH Grant":"The home has to be in the Twin Cities area, Olmsted County, or Goodhue County."};
 window.isLocalProgram=function(p){const r=RULES[p.name]||{};return !!(r.counties||r.cities)||(!!WHERE[p.name]&&p.name!=="First-Generation Homebuyers Community DPA Fund");};
 window.whereText=function(p){const r=RULES[p.name]||{};
  if(WHERE[p.name])return WHERE[p.name];
- if(r.cities){const ci=CITY[r.cities[0]];return 'Home must be in '+(ci?ci.label:tc(r.cities[0]))+'.';}
- if(r.counties){const L=r.counties.map(tc);let t=L.length==1?'Home must be in '+L[0]+' County':'Home must be in one of these counties: '+L.join(', ');
-  if(r.exclCities){const seen={},ex=r.exclCities.filter(c=>{const k=normName(c);if(seen[k])return false;seen[k]=1;return true}).map(c=>tc(c).replace(/^St /,'St. '));t+=', not in '+ex.slice(0,-1).join(', ')+' or '+ex.slice(-1)+' (those cities run their own programs)';}
-  return t+'.';}
- return 'Works for a home anywhere in Minnesota.';};
+ if(r.cities){const ci=CITY[r.cities[0]];return 'The home has to be in '+(ci?ci.label:tc(r.cities[0]))+'.';}
+ if(r.counties){const L=r.counties.map(tc);let t=L.length==1?'The home has to be in '+L[0]+' County.':'The home has to be in one of these counties: '+L.join(', ')+'.';
+  if(r.exclCities)t+=' Some cities have their own help.';
+  return t;}
+ return 'Works anywhere in Minnesota.';};
 function geoOf(p){const r=RULES[p.name]||{};
  if(r.cities)return {cities:[r.cities[0]],counties:[]};
  if(r.counties)return {cities:[],counties:r.counties};
@@ -51,7 +51,7 @@ function geoOf(p){const r=RULES[p.name]||{};
 
 /* build the data the map reads, from the quiz results (eligible + has funds) */
 window.buildAnyMap=function(list,st,amtLabel){
- window.ANYMAP=list.map(x=>({name:isPathP(x.p)?'PATH Grant (Associated Bank)':x.p.name,amount:amtLabel(x),status:st(x.p.funding_status)[1]==='Open'?'o':'l',
+ window.ANYMAP=list.map(x=>({name:isPathP(x.p)?'PATH Grant (Associated Bank)':x.p.name,real:x.p.name,amount:amtLabel(x),status:st(x.p.funding_status)[1]==='Open'?'o':'l',
   verdict:x.v,checked:x.p.date_checked,where:whereText(x.p),url:isPathP(x.p)?'':(x.p.source_url||x.p.url||''),geo:geoOf(x.p)}));};
 
 /* ---- styles ---- */
@@ -91,13 +91,13 @@ h3.gh{margin:18px 0 4px}
 let modal,sel=null,view='state';
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 function ensure(){if(modal)return;modal=el('div');modal.id='am-modal';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','am-title');
- modal.innerHTML=`<div class=am-box><button type=button class=am-x aria-label="Close">×</button><h3 id=am-title>Where help is available</h3>
- <div class=sm>Programs that fit your answers and have funds. Tap a county or a dot.</div>
- <div class=am-tabs><button type=button data-v=state class=on>All of Minnesota</button><button type=button data-v=metro>Twin Cities close-up</button></div>
+ modal.innerHTML=`<div class=am-box><button type=button class=am-x aria-label="Close">×</button>${window.skylineBar?skylineBar():''}<h3 id=am-title>Where can I get help?</h3>
+ <div class=sm>Tap where you want to live.</div>
+ <div class=am-tabs><button type=button data-v=state class=on>All of Minnesota</button><button type=button data-v=metro>Twin Cities</button></div>
  <div id=am-map></div>
- <div class=am-leg><span><i style="background:#18a558"></i>Funds available</span><span><i style="background:#f0c33c"></i>Limited funds</span><span><i style="background:#e3e8e5"></i>No local program with funds</span></div>
+ <div class=am-leg><span><i style="background:#18a558"></i>Money available</span><span><i style="background:#f0c33c"></i>Running low</span><span><i style="background:#e3e8e5"></i>None right now</span></div>
  <div id=am-panel></div>
- <div class=am-note>Statewide programs don't color the map because they work in every county. Funding changes fast; confirm with the program or a lender. Educational only, not a commitment to lend.</div></div>`;
+ <div class=am-note>Not a loan offer. Equal Housing Opportunity.</div></div>`;
  document.body.appendChild(modal);
  modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('.am-x'))closeAnyMap();});
  modal.querySelector('.am-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)});
@@ -107,17 +107,17 @@ function places(){const M=window.ANYMAP||[],pl={};
  M.forEach(m=>{m.geo.counties.forEach(c=>{(pl['c:'+c]=pl['c:'+c]||{type:'c',key:c,label:tc(c)+' County',items:[]}).items.push(m)});
   m.geo.cities.forEach(c=>{const ci=CITY[c];(pl['t:'+c]=pl['t:'+c]||{type:'t',key:c,label:ci?ci.label:tc(c),items:[]}).items.push(m)});});
  return pl;}
-function progHtml(m){return `<div class=am-p><b>${m.name}</b> <span class="st ${m.status}">${m.status==='o'?'Funds available':'Limited funds'}</span>
- <div><span class=amt>${m.amount}</span><span class=sm>${m.verdict==='green'?'You may qualify':'Maybe — confirm with a lender'}</span></div>
- <div class=where>${m.where}</div><div class=sm>Last checked ${m.checked}${m.url?` · <a href="${m.url}" target=_blank rel=noopener>Program details</a>`:''}</div></div>`;}
+function checkedOn(d){const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const m=String(d||'').match(/(\d{4})-(\d{2})-(\d{2})/);return m?'Checked '+mo[+m[2]-1]+' '+(+m[3]):'';}
+function progHtml(m){const word=m.status==='o'?'Money available':m.status==='x'?'Out of money':'Running low';
+ return `<div class="am-p js-prog" data-prog="${encodeURIComponent(m.real||m.name)}"><b>${m.name}</b><div class=amt>${m.amount}</div><span class="st ${m.status}">${word}</span><div class=sm>${checkedOn(m.checked)}</div><details><summary>Details</summary><div>${m.where}</div>${m.url?`<div><a href="${m.url}" target=_blank rel=noopener>Program page</a></div>`:''}</details></div>`;}
 function panel(){const pl=places(),P=document.getElementById('am-panel'),M=window.ANYMAP||[],state=M.filter(m=>!m.geo.counties.length&&!m.geo.cities.length);
  let h='';
- if(sel&&pl[sel]){const s=pl[sel];h+=`<div class=am-h>${s.label} · ${s.items.length} program${s.items.length==1?'':'s'} with funds</div>`+s.items.map(progHtml).join('');
-  if(s.type==='t'&&CITY[s.key]){const ck='c:'+CITY[s.key].county;if(pl[ck])h+=`<div class=sm style="margin-top:8px">County programs for ${pl[ck].label} may also apply. <button type=button class=textlink data-go="${ck}" style="all:unset;color:#0a5;text-decoration:underline;cursor:pointer">See them</button></div>`;}}
- else if(sel){const n=sel.replace(/^[ct]:/,'');h+=`<div class=am-h>${tc(n)}${sel[0]==='c'?' County':''}</div><div class=sm>No local program with funds matches your answers here right now. The statewide programs below can still work.</div>`;}
+ if(sel&&pl[sel]){const s=pl[sel];h+=`<div class=am-h>${s.label}</div>`+s.items.map(progHtml).join('');
+  if(s.type==='t'&&CITY[s.key]){const ck='c:'+CITY[s.key].county;if(pl[ck])h+=`<div class=sm style="margin-top:8px"><button type=button class=textlink data-go="${ck}" style="all:unset;color:#0a5;text-decoration:underline;cursor:pointer">See county help</button></div>`;}}
+ else if(sel){const n=sel.replace(/^[ct]:/,'');h+=`<div class=am-h>${tc(n)}${sel[0]==='c'?' County':''}</div><div class=sm>None right now.</div>`;}
  else{const L=Object.values(pl).sort((a,b)=>b.items.length-a.items.length||a.label.localeCompare(b.label));
-  h+=`<div class=am-h>Places with local help (${L.length})</div><div class=am-chips>${L.map(s=>`<button type=button class="${best(s.items)}" data-go="${s.type}:${s.key}">${s.label} · ${s.items.length}</button>`).join('')||'<span class=sm>No local programs with funds match your answers right now.</span>'}</div>`;}
- h+=`<div class=am-h>Anywhere in Minnesota (${state.length})</div>`+(state.length?state.map(progHtml).join(''):'<div class=sm>None match right now.</div>');
+  h+=`<div class=am-h>Places (${L.length})</div><div class=am-chips>${L.map(s=>`<button type=button class="${best(s.items)}" data-go="${s.type}:${s.key}">${s.label}</button>`).join('')||'<span class=sm>None right now.</span>'}</div>`;}
+ h+=`<div class=am-h>Anywhere in Minnesota</div>`+(state.length?state.map(progHtml).join(''):'<div class=sm>None right now.</div>');
  P.innerHTML=h;P.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>select(b.dataset.go));}
 function select(k){sel=k;paint();panel();const m=document.getElementById('am-panel');m&&m.scrollIntoView&&m.scrollIntoView({block:'nearest',behavior:'smooth'});}
 function paint(){const wrap=document.getElementById('am-map'),svg=wrap.querySelector('svg'),pl=places();
@@ -140,4 +140,73 @@ window.openAnyMap=function(){ensure();sel=null;view='state';const wrap=document.
  modal.querySelectorAll('.am-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v==='state'));
  paint();panel();modal.classList.add('open');document.body.style.overflow='hidden';modal.scrollTop=0;window.dpaTrack&&dpaTrack('anywhere_map_open');};
 window.closeAnyMap=function(){if(!modal)return;modal.classList.remove('open');document.body.style.overflow='';};
+
+/* Home page availability map. Same shapes and geography. Not filtered by quiz answers. */
+function fundBucket(p,st){const r=RULES[p.name]||{};
+ if(r.closed||st(p.funding_status)[1]==='Closed')return 'x';
+ return st(p.funding_status)[1]==='Open'?'o':'l';}
+const escH=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const STATUS={o:'Money available',l:'Running low',x:'Out of money'};
+function checkedOnMap(d){const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const m=String(d||'').match(/(\d{4})-(\d{2})-(\d{2})/);return m?'Checked '+mo[+m[2]-1]+' '+(+m[3]):'';}
+function plainAmt(p){if(isPathP(p))return 'Up to $10,000';const raw=p.assistance_amount||'';if(!raw||raw==='not stated')return 'Amount varies';if(/first mortgage/i.test(p.assistance_type||'')&&!/\$/.test(raw))return 'A home loan';let a=raw.split(' (')[0].split(';')[0].trim();if(/^\$[\d,]+$/.test(a))return 'Up to '+a;return a.replace(/^up to/i,'Up to');}
+function quizKey(place){if(typeof AREAS==='undefined')return '';
+ const keys=AREAS.flatMap(g=>g.a.map(a=>a.k));
+ return keys.includes(place.label)?place.label:'';}
+window.mountHomeMap=function(root,programs,st){if(!root||!programs)return;
+ let view='metro',sel=null;
+ root.innerHTML=SVG;root.classList.add('z');
+ const svg=root.querySelector('svg');svg.setAttribute('viewBox','225 395 100 115');
+ const indexed=programs.map(p=>({p,status:fundBucket(p,st),geo:geoOf(p)}));
+ function colorOf(items){if(items.some(x=>x.status==='o'))return 'o';if(items.some(x=>x.status==='l'))return 'l';return '';}
+ function countyItems(key){return indexed.filter(x=>x.geo.counties.includes(key));}
+ function cityItems(key){return indexed.filter(x=>x.geo.cities.includes(key));}
+ function placeMeta(k){if(k[0]==='c'){const key=k.slice(2);return {type:'c',key,label:tc(key)+' County',items:countyItems(key)};}
+  const key=k.slice(2),ci=CITY[key];return {type:'t',key,label:ci?ci.label:tc(key),county:ci?ci.county:'',items:cityItems(key)};}
+ function paint(){const z=view==='metro';
+  svg.querySelectorAll('.mc').forEach(p=>{const items=countyItems(p.dataset.county),col=colorOf(items);
+   p.classList.remove('o','l','sel');if(col)p.classList.add(col);if(sel==='c:'+p.dataset.county)p.classList.add('sel');
+   p.setAttribute('tabindex','0');p.setAttribute('role','button');
+   const n=items.filter(x=>x.status!=='x').length;
+   p.setAttribute('aria-label',p.dataset.name+' County');
+  });
+  const g=svg.querySelector('#mn-dots');g.innerHTML='';const r=z?2.3:5.2;
+  Object.keys(CITY).forEach(key=>{const items=cityItems(key);if(!items.length)return;const ci=CITY[key],col=colorOf(items)||'x';
+   const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+   c.setAttribute('cx',ci.xy[0]);c.setAttribute('cy',ci.xy[1]);c.setAttribute('r',r);
+   c.setAttribute('class','dot '+col+(sel==='t:'+key?' sel':''));
+   c.setAttribute('tabindex','0');c.setAttribute('role','button');c.dataset.key='t:'+key;
+   c.setAttribute('aria-label',ci.label);
+   g.appendChild(c);
+   if(z||key==='duluth'||key==='st. cloud'){const t=document.createElementNS('http://www.w3.org/2000/svg','text');
+    const off=z?{'shoreview':[2.6,-1.6],'minneapolis':[-2.8,1.6],'st paul':[-1.5,2.8],'woodbury':[2.6,1.4],'northfield':[2.6,1.2]}[key]||[2.6,1]:[7,3];
+    t.setAttribute('x',ci.xy[0]+off[0]);t.setAttribute('y',ci.xy[1]+off[1]);if(z&&(key==='minneapolis'||key==='st paul'))t.setAttribute('text-anchor','end');t.textContent=ci.label;g.appendChild(t);}});}
+ function row(x){const p=x.p;return `<div class="hp-row js-prog" data-prog="${encodeURIComponent(p.name)}"><b>${escH(isPathP(p)?'PATH Grant':p.name)}</b><div class=amt>${escH(plainAmt(p))}</div><span class="st ${x.status}">${STATUS[x.status]}</span><div class=sm>${escH(checkedOnMap(p.date_checked))}</div><details><summary>Details</summary><div>${escH(whereText(p))}</div></details></div>`;}
+ function showPanel(){const box=document.getElementById('home-panel');if(!box)return;
+  if(!sel){box.innerHTML='';return;}
+  const s=placeMeta(sel);
+  const live=s.items.filter(x=>x.status!=='x'),closed=s.items.filter(x=>x.status==='x');
+  let extra=[];
+  if(s.type==='t'&&s.county){extra=countyItems(s.county).filter(x=>{const r=RULES[x.p.name]||{};const ex=(r.exclCities||[]).map(normName);return !ex.includes(normName(s.key))&&!s.items.some(i=>i.p===x.p);});}
+  const state=indexed.filter(x=>!x.geo.cities.length&&!x.geo.counties.length&&x.status!=='x');
+  const key=quizKey(s);
+  const sms='sms:6124773614?&body='+encodeURIComponent('Hi Alex — I want to live in '+s.label+' and have a question.');
+  let h=`<h2>${escH(s.label)}</h2>`;
+  h+=(live.length?live:[]).map(row).join('')+(live.length?'':'<p>None right now.</p>');
+  if(closed.length)h+=closed.map(row).join('');
+  if(extra.length)h+=`<details><summary>County help too</summary>`+extra.map(row).join('')+`</details>`;
+  h+=`<div class=place-actions>
+   <button type=button class=primary onclick="go(1)">Find a class</button>
+   <button type=button class=secondary onclick="startHere('${escH(key)}')">Take the quiz</button>
+   <a class=primary href="${sms}">Talk to a lender</a>
+  </div>`;
+  h+=`<details class=hp-state><summary>Help anywhere in Minnesota</summary>`+(state.length?state.map(row).join(''):'<p>None right now.</p>')+`</details>`;
+  box.innerHTML=h;}
+ function select(k){sel=k;paint();const meta=placeMeta(k);if(window.openHelper){openHelper(meta);return;}showPanel();}
+ root.onclick=e=>{const t=e.target.closest('.mc,.dot');if(!t)return;select(t.classList.contains('dot')?t.dataset.key:'c:'+t.dataset.county);};
+ root.onkeydown=e=>{if(e.key!=='Enter'&&e.key!==' ')return;const t=e.target.closest&&e.target.closest('.mc,.dot');if(!t)return;e.preventDefault();select(t.classList.contains('dot')?t.dataset.key:'c:'+t.dataset.county);};
+ const tabs=document.getElementById('zoomtabs');
+ if(tabs)tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v==='state'?'state':'metro';
+  root.classList.toggle('z',view==='metro');svg.setAttribute('viewBox',view==='metro'?'225 395 100 115':'0 0 520 600');
+  tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));paint();});
+ paint();showPanel();};
 })();

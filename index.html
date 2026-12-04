@@ -1,5 +1,5 @@
-<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>MN Down Payment Assistance Finder</title>
-<meta name="description" content="Find Minnesota down payment assistance programs you may qualify for in about a minute.">
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Down payment help in Minnesota</title>
+<meta name="description" content="See where you can get help with a down payment in Minnesota.">
 <meta name="theme-color" content="#00aa55"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta property="og:type" content="website"><meta property="og:title" content="MN Down Payment Assistance Finder"><meta property="og:description" content="Answer a few quick questions to see which Minnesota down payment programs you may qualify for."><meta property="og:image" content="icon-512.png"><meta name="twitter:card" content="summary"><style>
 *{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;background:#f5f7f6;color:#222}.w{max-width:480px;margin:0 auto;padding:18px}
@@ -26,6 +26,41 @@ h2{font-size:23px;letter-spacing:-.01em}
 .tabs .hm{margin-left:auto;background:transparent;color:#1f4f5c;font-weight:600}
 .c,.opt{border-radius:12px}.opt:hover{border-color:#9fd8bb}
 #home{text-align:center}
+#bg-wash{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.16;display:flex;align-items:flex-end;justify-content:center}
+#bg-wash svg{width:160%;height:62%;max-width:none}
+.w,.sitefoot{position:relative;z-index:1}
+.skyline-bar{height:112px;margin:0 0 12px;border-radius:14px;overflow:hidden;background:#e5f2f3}
+.skyline-bar svg{width:100%;height:112px;display:block}
+@media(min-width:641px){.skyline-bar{height:128px}.skyline-bar svg{height:128px}}
+@media (prefers-reduced-motion:reduce){#bg-wash{opacity:.12}}
+.avail{text-align:left;margin:0 0 22px}
+.avail h1{font-size:clamp(26px,6vw,34px);line-height:1.15;margin:4px 0 8px;color:#12343d;text-align:center}
+.avail .lead{text-align:center;color:#3d5559;font-size:15px;margin:0 auto 12px;max-width:38em}
+.zoomtabs{display:flex;gap:8px;margin:0 0 8px}
+.zoomtabs button{flex:1;background:#eef3f4;color:#12343d;border-radius:10px;padding:12px 8px;font-weight:700;min-height:44px}
+.zoomtabs button.on{background:#0a5;color:#fff}
+#home-map svg{width:100%;height:auto;max-height:68vh;display:block;background:#f4f7f5;border-radius:12px;touch-action:manipulation}
+#home-map .mc{fill:#c5cdc8;stroke:#fff;stroke-width:.7;stroke-linejoin:round;cursor:pointer}
+#home-map.z .mc{stroke-width:.28}
+#home-map .mc.o{fill:#18a558}#home-map .mc.l{fill:#e0b000}
+#home-map .mc.o.sel,#home-map .mc.o:hover{fill:#0c7a3e}#home-map .mc.l.sel,#home-map .mc.l:hover{fill:#a88400}
+#home-map .mc.sel{stroke:#17332c;stroke-width:1.6}#home-map.z .mc.sel{stroke-width:.55}
+#home-map .dot{stroke:#fff;stroke-width:1.5;cursor:pointer}#home-map.z .dot{stroke-width:.7}
+#home-map .dot.o{fill:#0c7a3e}#home-map .dot.l{fill:#a88400}#home-map .dot.x{fill:#7d8883}
+#home-map .dot.sel{stroke:#17332c}
+#home-map text{font:600 9px system-ui,sans-serif;fill:#17332c;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:2.5px}
+#home-map.z text{font-size:3.2px;stroke-width:.9px}
+.avail-leg{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:#334;margin:8px 2px 4px}
+.avail-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#home-panel:empty{display:none}#home-panel{background:#fff;border:1px solid #e1ecea;border-radius:14px;padding:14px;margin-top:10px}
+#home-panel h2{font-size:20px;margin:0 0 4px;text-align:left}
+.hp-row{border-top:1px solid #eee;padding:10px 0}.hp-row b{font-size:15px}
+.place-actions{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.place-actions a,.place-actions button{flex:none;width:100%;display:block;text-align:center;text-decoration:none;border-radius:10px;padding:14px;font-weight:700;font-size:16px;min-height:48px}
+.place-actions .primary{background:#0a5;color:#fff;border:0}
+.place-actions .secondary{background:#fff;color:#0a5;border:2px solid #0a5}
+details.hp-state{margin-top:12px;font-size:14px}
+.steps-jump{display:block;margin:4px auto 0;background:transparent;color:#1f4f5c;font-weight:700;text-decoration:underline}
 .hero-k{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1f4f5c;background:#e3f1f3;padding:6px 14px;border-radius:999px}
 .hero-t{font-size:clamp(30px,5vw,44px);line-height:1.1;letter-spacing:-.02em;margin:18px auto 12px;max-width:620px;color:#12343d}
 .hero-t span{color:#0a5}
@@ -92,32 +127,39 @@ else if(p==='plausible'){window.plausible=window.plausible||function(){(plausibl
 else if(p==='goatcounter'){L('https://gc.zgo.at/count.js',{'data-goatcounter':'https://'+encodeURIComponent(id)+'.goatcounter.com/count'})}
 window.dpaTrack=function(ev,props){try{if(p==='ga4'&&window.gtag)gtag('event',ev,props||{});else if(p==='plausible'&&window.plausible)plausible(ev,{props:props||{}});else if(p==='goatcounter'&&window.goatcounter&&goatcounter.count)goatcounter.count({path:'event-'+ev,title:ev,event:true})}catch(e){}}})();
 </script></head><body><div class=w>
-<div id=home><div class=hero-k><svg width="38" height="14" viewBox="0 0 38 14" aria-hidden="true"><path fill="#1f4f5c" d="M0 14V9h4V6h3v3h3V3h2V0h1v3h2v11h2V7h3v7h3V4l2-3 2 3v10h3V8h3v6z"/></svg>Minnesota · Twin Cities metro</div>
-<h1 class=hero-t>MN Down Payment <span>Assistance</span> Finder</h1>
-<p class=hero-s>Down payment help is out there in Minnesota. Here's the order that actually works.</p>
-<a class=bingo-link href="bingo/">Free homebuyer class Nov 14 →</a>
+<div id="page-sky" class="skyline-bar" aria-label="Minneapolis skyline, river, and bridge"></div>
+<div id=home><section class=avail aria-labelledby=avail-title>
+<h1 id=avail-title>Where can I get help?</h1>
+<p class=lead>Tap where you want to live.</p>
+<div class=zoomtabs id=zoomtabs>
+<button type=button data-v=metro class=on>Twin Cities</button>
+<button type=button data-v=state>All of Minnesota</button>
+</div>
+<div id=home-map role=group aria-label="Map of Minnesota. Twin Cities view."></div>
+<div class=avail-leg><span><i style="background:#18a558"></i>Money available</span><span><i style="background:#e0b000"></i>Running low</span><span><i style="background:#c5cdc8"></i>None right now</span></div>
+<div id=home-panel></div>
+</section>
+<div class=hero-k><svg width="38" height="14" viewBox="0 0 38 14" aria-hidden="true"><path fill="#1f4f5c" d="M0 14V9h4V6h3v3h3V3h2V0h1v3h2v11h2V7h3v7h3V4l2-3 2 3v10h3V8h3v6z"/></svg>Minnesota · Twin Cities metro</div>
+<h2 id=steps class=hero-t>Three steps</h2>
 <div class=steps>
-<h2 id=steps>Buying a home with DPA: 1-2-3</h2>
-<section class=step><span class=step-n>1</span><div><b>Take the homebuyer class first</b>
-<p>Most MN programs want Home Stretch (or approved counseling) done before you sign a purchase agreement — and before funds can be reserved for you. Do this first. Usually about $40; many sessions are sponsor-paid.</p>
-<a class=step-btn href="https://www.hocmn.org/workshop-calendar/" target=_blank rel=noopener>Find a Home Stretch class</a>
-<div class=sm>Minnesota Homeownership Center · <a href="tel:+16516599336">651-659-9336</a> · <button type=button class=textlink onclick="go(1)">See dates listed on this site</button></div>
+<section class=step><span class=step-n>1</span><div><b>Take a class</b>
+<p>Do this before you buy.</p>
+<a class=step-btn href="https://www.hocmn.org/workshop-calendar/" target=_blank rel=noopener>Find a class</a>
 </div></section>
-<section class=step><span class=step-n>2</span><div><b>See which programs might fit you</b>
-<p>About a minute. Household, income, and where you're buying — we'll show what may fit, and why.</p>
-<button type=button class=step-btn onclick="go(0)">Start the quiz</button>
+<section class=step><span class=step-n>2</span><div><b>Take the quiz</b>
+<p>See what help might fit.</p>
+<button type=button class=step-btn onclick="go(0)">Take the quiz</button>
 </div></section>
-<section class=step><span class=step-n>3</span><div><b>Get approved by a mortgage lender</b>
-<p>A lender is who gets you approved for DPA.</p>
-<a class=step-btn href="sms:6124773614?&body=Hi%20Alex%20%E2%80%94%20%5BDPA%20Finder%20site%5D%20I%27d%20like%20to%20get%20approved%20for%20down%20payment%20help.">Text Alex · 612-477-3614</a>
-<p class=lo-line>Alex Carr, AVP, CRA Mortgage Loan Officer<br>Associated Bank · NMLS #2235708</p>
-<p class=sm>Cell/text <a href="sms:6124773614">612-477-3614</a> · Office <a href="tel:+16513061775">651-306-1775</a></p>
-<p class=ig>Follow <a href="https://www.instagram.com/mortgage_quarterback_/" target=_blank rel=noopener>@mortgage_quarterback_</a></p>
+<section class=step><span class=step-n>3</span><div><b>Talk to a lender</b>
+<p>A lender helps you get the money.</p>
+<a class=step-btn href="sms:6124773614?&body=Hi%20Alex%20%E2%80%94%20I%20want%20help%20with%20a%20down%20payment.">Text Alex · 612-477-3614</a>
+<p class=lo-line>Alex Carr · NMLS #2235708</p>
+<p class=sm>Office <a href="tel:+16513061775">651-306-1775</a></p>
 </div></section>
 </div>
-<div class=foot style="text-align:center">Educational information only. Not a loan application, pre-approval, or commitment to lend. Short link: <a href="https://bit.ly/4iouMkJ">bit.ly/4iouMkJ</a></div>
-</div><div id=app hidden><div class=tabs><button id=tq class=on onclick="tab(0)">DPA Quiz</button><button id=tc onclick="tab(1)">Classes</button><button class=hm onclick="goHome()">&larr; Home</button></div><div class=tc><svg width="38" height="14" viewBox="0 0 38 14" aria-hidden="true"><path fill="#1f4f5c" d="M0 14V9h4V6h3v3h3V3h2V0h1v3h2v11h2V7h3v7h3V4l2-3 2 3v10h3V8h3v6z"/></svg>Minnesota · Twin Cities metro DPA finder</div><div id=quizTab><div class=bar><i id=pb></i></div><div id=s></div></div><div id=classTab hidden><h2>Homebuyer Education Classes</h2><div class=hint>Certified Home Stretch&copy; workshops from the Minnesota Homeownership Center (HOC). Checked 2026-10-27. Schedules change often, so always check the live HOC calendar before you register.</div><a class=lo href="https://www.hocmn.org/workshop-calendar/" target=_blank rel=noopener>Register on the Homeownership Center calendar</a><div class=sm style="text-align:center">Questions? Call HOC at <a href="tel:+16516599336">651-659-9336</a> &middot; <a href="https://www.hocmn.org/for-homebuyers/homebuyer-education/" target=_blank rel=noopener>About homebuyer education</a></div><div class=note><b>Before you sign up</b><ul style="padding-left:18px;margin:6px 0"><li><b>Home Stretch&copy;</b> (in-person or live virtual through HOC partner agencies) is the main certified class that many MN down payment programs and first mortgages accept.</li><li><b>First-Generation Homebuyers Community DPA Fund</b> accepts Home Stretch or Realizing the American Dream (instructor-led, in-person or live virtual). It does <b>not</b> accept Framework, Fannie Mae HomeView, or Freddie Mac CreditSmart.</li><li><b>Take the class before you sign a purchase agreement.</b> Many programs require this (NeighborWorks Home Partners rule effective Oct 5, 2026; the First-Gen Community Fund also requires it).</li><li>The cost is often about $40. Some sessions are paid for by a sponsor, and fee waivers may be available, so call the agency.</li><li>Self-guided online Framework exists, but confirm with your lender and your DPA program before you rely on it.</li></ul></div><div class=mo>October 2026</div><div class=c><b>Thu Oct 29</b> <span class=sm>9:00am–5:00pm</span><span class="tag ip">In-person</span><div class=inc>International Institute of Minnesota</div><div class=sm>1694 Como Ave, St. Paul</div><div class=sm>$40 &middot; English</div></div><div class=mo>November 2026</div><div class=c><b>Wed–Thu Nov 4–5</b> <span class=sm>5:00–9:30pm (both nights)</span><span class="tag">Live Virtual</span><div class=inc>KOOTASCA Community Action</div><div class=sm>$40 &middot; English</div></div><div class=c><b>Wed–Thu Nov 4–5</b> <span class=sm>5:00–9:30pm (both nights)</span><span class="tag">Live Virtual</span><div class=inc>Arrowhead Economic Opportunity Agency</div><div class=sm>$40 &middot; English</div></div><div class=c><b>Thu Nov 5 + Thu Nov 12</b> <span class=sm>5:00–9:00pm (both nights)</span><span class="tag ip">In-person</span><div class=inc>Dakota County CDA</div><div class=sm>1228 Town Centre Dr, Eagan</div><div class=sm>$20 Dakota Co. residents / $40 others &middot; English</div></div><div class=c><b>Sat Nov 7</b> <span class=sm>8:00am–4:30pm</span><span class="tag ip">In-person</span><div class=inc>Scott County CDA</div><div class=sm>100 5th Ave E, Shakopee</div><div class=sm>$40 &middot; English</div></div><div class=c><b>Sat Nov 7</b> <span class=sm>8:30am–5:00pm</span><span class="tag">Live Virtual</span><div class=inc>NeighborWorks Home Partners</div><div class=sm>Fee paid by sponsor &middot; English</div></div><div class=c><b>Sat Nov 7</b> <span class=sm>9:00am–5:00pm</span><span class="tag ip">In-person</span><div class=inc>Mni Sota Fund</div><div class=sm>1530 Franklin Ave E, Minneapolis</div><div class=sm>Fee paid by sponsor &middot; English</div></div><div class=c><b>Sat Nov 7</b> <span class=sm>9:00am–5:00pm</span><span class="tag ip">In-person</span><div class=inc>CAPI</div><div class=sm>5930 Brooklyn Blvd, Brooklyn Center</div><div class=sm>Fee paid by sponsor &middot; English</div></div><div class=c><b>Mon Nov 9</b> <span class=sm>8:30am–5:00pm</span><span class="tag ip">In-person</span><div class=inc>Washington County CDA</div><div class=sm>7645 Currell Blvd, Woodbury</div><div class=sm>Fee paid by sponsor &middot; English</div></div><div class=c><b>Sat Nov 14</b> <span class=sm>9:00am–5:00pm</span><span class="tag ip">In-person</span><div class=inc>Project for Pride in Living</div><div class=sm>1021 E Franklin Ave, Minneapolis</div><div class=sm>Fee paid by sponsor &middot; English</div></div><div class=c><b>Sat Nov 14</b> <span class=sm>9:00am–5:00pm</span><span class="tag ip">In-person</span><div class=inc>PRG, Inc.</div><div class=sm>2017 E 38th St, Minneapolis</div><div class=sm>Fee paid by sponsor &middot; English</div></div><div class=c><b>Sat Nov 14</b> <span class=sm>9:00am–5:00pm</span><span class="tag">Live Virtual</span><div class=inc>PRG, Inc.</div><div class=sm>Fee paid by sponsor &middot; English</div></div><div class=mo>Also in St. Paul</div><div class=c><b>Model Cities HomeStretch</b><div class=sm>Lists Saturday sessions Oct 24, Nov 14 and Dec 12, 2026.</div><a href="https://www.modelcities.org/series/homestretch-2026/" target=_blank rel=noopener>See Model Cities schedule</a></div><div class=src>Source: <a href="https://www.hocmn.org/workshop-calendar/" target=_blank rel=noopener>hocmn.org/workshop-calendar</a>, checked 2026-10-27. This list shows sessions through Nov 14. See HOC for later dates and other languages.</div><div class=foot><p>Educational information only. Not a loan application, pre-approval, or commitment to lend. Not affiliated with or endorsed by the Minnesota Homeownership Center or the listed agencies.</p></div></div></div></div>
-<div class=sitefoot>Independent educational tool for Minnesota homebuyers. Not a loan application and not affiliated with any bank, lender, or government agency.<br>Program details change often; confirm with the program before you rely on them.<br>Short link: <a href="https://bit.ly/4iouMkJ">bit.ly/4iouMkJ</a></div><script>function go(i){home.hidden=true;app.hidden=false;tab(i);scrollTo(0,0)}function goHome(){app.hidden=true;home.hidden=false;scrollTo(0,0)}</script><script src="logic.js"></script><script src="anywhere-map.js"></script><script>const PROGRAMS=(function(){var x=new XMLHttpRequest();x.open("GET","programs.json",false);x.send();if(x.status&&x.status!==200)throw new Error("programs.json "+x.status);return JSON.parse(x.responseText);})();
+<div class=foot style="text-align:center">Not a loan offer. Equal Housing Opportunity.</div>
+</div><div id=app hidden><div class=tabs><button id=tq class=on onclick="tab(0)">Quiz</button><button id=tc onclick="tab(1)">Classes</button><button class=hm onclick="goHome()">&larr; Home</button></div><div class=tc><svg width="38" height="14" viewBox="0 0 38 14" aria-hidden="true"><path fill="#1f4f5c" d="M0 14V9h4V6h3v3h3V3h2V0h1v3h2v11h2V7h3v7h3V4l2-3 2 3v10h3V8h3v6z"/></svg>Minnesota down payment help</div><div id=quizTab><div class=bar><i id=pb></i></div><div id=s></div></div><div id=classTab hidden><h2>Homebuyer Education Classes</h2><div class=hint>Homebuyer classes. Dates change. Check the live list before you sign up.</div><a class=lo href="https://www.hocmn.org/workshop-calendar/" target=_blank rel=noopener>See class dates</a><div class=sm style="text-align:center">Questions? Call <a href="tel:+16516599336">651-659-9336</a> &middot; <a href="https://www.hocmn.org/for-homebuyers/homebuyer-education/" target=_blank rel=noopener>About homebuyer education</a></div><div class=note><b>Before you sign up</b><p>Take the class before you sign a purchase agreement. Many classes cost about $40. Ask if someone else pays.</p></div><div class=mo>October 2026</div><div class=c><b>Thu Oct 29</b> <span class=sm>9:00am–5:00pm</span><span class="tag ip">In-person</span><div class=inc>International Institute of Minnesota</div><div class=sm>1694 Como Ave, St. Paul</div><div class=sm>$40 &middot; English</div></div><div class=mo>November 2026</div><div class=c><b>Wed–Thu Nov 4–5</b> <span class=sm>5:00–9:30pm (both nights)</span><span class="tag">Live Virtual</span><div class=inc>KOOTASCA Community Action</div><div class=sm>$40 &middot; English</div></div><div class=c><b>Wed–Thu Nov 4–5</b> <span class=sm>5:00–9:30pm (both nights)</span><span class="tag">Live Virtual</span><div class=inc>Arrowhead Economic Opportunity Agency</div><div class=sm>$40 &middot; English</div></div><div class=c><b>Thu Nov 5 + Thu Nov 12</b> <span class=sm>5:00–9:00pm (both nights)</span><span class="tag ip">In-person</span><div class=inc>Dakota County CDA</div><div class=sm>1228 Town Centre Dr, Eagan</div><div class=sm>$20 Dakota Co. residents / $40 others &middot; English</div></div><div class=c><b>Sat Nov 7</b> <span class=sm>8:00am–4:30pm</span><span class="tag ip">In-person</span><div class=inc>Scott County CDA</div><div class=sm>100 5th Ave E, Shakopee</div><div class=sm>$40 &middot; English</div></div><div class=c><b>Sat Nov 7</b> <span class=sm>8:30am–5:00pm</span><span class="tag">Live Virtual</span><div class=inc>NeighborWorks Home Partners</div><div class=sm>Fee paid by sponsor &middot; English</div></div><div class=c><b>Sat Nov 7</b> <span class=sm>9:00am–5:00pm</span><span class="tag ip">In-person</span><div class=inc>Mni Sota Fund</div><div class=sm>1530 Franklin Ave E, Minneapolis</div><div class=sm>Fee paid by sponsor &middot; English</div></div><div class=c><b>Sat Nov 7</b> <span class=sm>9:00am–5:00pm</span><span class="tag ip">In-person</span><div class=inc>CAPI</div><div class=sm>5930 Brooklyn Blvd, Brooklyn Center</div><div class=sm>Fee paid by sponsor &middot; English</div></div><div class=c><b>Mon Nov 9</b> <span class=sm>8:30am–5:00pm</span><span class="tag ip">In-person</span><div class=inc>Washington County CDA</div><div class=sm>7645 Currell Blvd, Woodbury</div><div class=sm>Fee paid by sponsor &middot; English</div></div><div class=c><b>Sat Nov 14</b> <span class=sm>9:00am–5:00pm</span><span class="tag ip">In-person</span><div class=inc>Project for Pride in Living</div><div class=sm>1021 E Franklin Ave, Minneapolis</div><div class=sm>Fee paid by sponsor &middot; English</div></div><div class=c><b>Sat Nov 14</b> <span class=sm>9:00am–5:00pm</span><span class="tag ip">In-person</span><div class=inc>PRG, Inc.</div><div class=sm>2017 E 38th St, Minneapolis</div><div class=sm>Fee paid by sponsor &middot; English</div></div><div class=c><b>Sat Nov 14</b> <span class=sm>9:00am–5:00pm</span><span class="tag">Live Virtual</span><div class=inc>PRG, Inc.</div><div class=sm>Fee paid by sponsor &middot; English</div></div><div class=mo>Also in St. Paul</div><div class=c><b>Model Cities HomeStretch</b><div class=sm>Lists Saturday sessions Oct 24, Nov 14 and Dec 12, 2026.</div><a href="https://www.modelcities.org/series/homestretch-2026/" target=_blank rel=noopener>See Model Cities schedule</a></div><div class=src>Source: <a href="https://www.hocmn.org/workshop-calendar/" target=_blank rel=noopener>hocmn.org/workshop-calendar</a>, checked 2026-10-27. This list shows sessions through Nov 14. See HOC for later dates and other languages.</div><div class=foot><p>Not a loan offer. Not run by the class groups.</p></div></div></div></div>
+<div class=sitefoot>Not a loan offer. Not from the government. Equal Housing Opportunity.</div><script>function go(i){home.hidden=true;app.hidden=false;tab(i);scrollTo(0,0)}function goHome(){app.hidden=true;home.hidden=false;scrollTo(0,0)}</script><script src="skyline.js"></script><script src="logic.js"></script><script src="anywhere-map.js"></script><script src="helper-chat.js"></script><script>const PROGRAMS=(function(){var x=new XMLHttpRequest();x.open("GET","programs.json",false);x.send();if(x.status&&x.status!==200)throw new Error("programs.json "+x.status);return JSON.parse(x.responseText);})();
 
 
 // MN low- & moderate-income census tracts: FFIEC 2025 Census data (tract-to-MSA/MD median family income < 80%), via CFPB hmda-platform ffiec_census_2025.txt
@@ -125,36 +167,41 @@ const LMI=new Set(["27001770300", "27001770402", "27003050107", "27003050235", "
 const FIPS2C={"003":"anoka","025":"chisago","037":"dakota","053":"hennepin","123":"ramsey","139":"scott","163":"washington","109":"olmsted","049":"goodhue"};
 function lookupAddr(){const v=(document.getElementById('addr')||{}).value||'';if(!v.trim())return;A.addr={busy:true,input:v};results();
  const cb='geo'+Date.now(),s=document.createElement('script');const done=r=>{delete window[cb];s.remove();A.addr=r;results();if(!/noscroll/.test(location.search))setTimeout(()=>{const e=document.getElementById('lmibox');e&&e.scrollIntoView()},50)};
- const t=setTimeout(()=>done({err:'The address lookup timed out. Try again or use the FFIEC link.',input:v}),12000);
- window[cb]=d=>{clearTimeout(t);try{const m=d.result.addressMatches[0];if(!m)return done({err:'Address not found. Check spelling and include city and ZIP.',input:v});
+ const t=setTimeout(()=>done({err:'That took too long. Try again.',input:v}),12000);
+ window[cb]=d=>{clearTimeout(t);try{const m=d.result.addressMatches[0];if(!m)return done({err:'Address not found. Add the city and ZIP.',input:v});
   const tr=m.geographies['Census Tracts'][0],g=tr.GEOID;done({input:v,matched:m.matchedAddress,geoid:g,lmi:LMI.has(g),mn:g.slice(0,2)=='27',county:FIPS2C[g.slice(2,5)]||null});}catch(e){done({err:'Lookup failed.',input:v})}};
- s.onerror=()=>{clearTimeout(t);done({err:'Could not reach the Census geocoder.',input:v})};
+ s.onerror=()=>{clearTimeout(t);done({err:'Could not look up that address.',input:v})};
  s.src='https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress?benchmark=Public_AR_Current&vintage=Census2020_Current&layers=Census%20Tracts&format=jsonp&callback='+cb+'&address='+encodeURIComponent(v);document.body.appendChild(s);}
-const HELP=`<details class=hlp><summary>What counts?</summary><p><b>Always enter gross</b> (before taxes), not net take-home pay.</p><p><b>Qualifying income</b> = income of the people on the loan that a lender can count: W-2 pay, steady overtime/bonus with history, self-employment per tax returns, etc.</p><p><b>Household income</b> = gross income of all adults 18+ who will live in the home, even if not on the loan.</p><p><i>Example:</i> you $60k + spouse not on loan $30k + adult child $15k → qualifying $60k, household $105k.</p></details>`;
+const HELP=`<details class=hlp><summary>What counts?</summary><p>Use pay before taxes.</p><p>People on the loan, plus other adults who will live there.</p></details>`;
 const AREAS=[{g:"Counties",a:[["Anoka","anoka"],["Carver","carver"],["Dakota","dakota"],["Hennepin","hennepin"],["Ramsey","ramsey"],["Scott","scott"],["Washington","washington"],["Chisago","chisago"],["Sherburne","sherburne"],["Wright","wright"],["Olmsted","olmsted"],["Goodhue","goodhue"],["St. Louis","st. louis"],["Stearns","stearns"]].map(([k,c])=>({k:k+" County",county:c,city:""}))},
 {g:"Or a specific city",a:[["Minneapolis","hennepin"],["Saint Paul","ramsey"],["Shoreview","ramsey"],["Woodbury","washington"],["Duluth","st. louis"],["Rochester","olmsted"],["St. Cloud","stearns"],["Northfield","dakota"]].map(([k,c])=>({k,county:c,city:k.toLowerCase()}))},
 {g:"",a:[{k:"Anywhere in Minnesota",county:"",city:"",any:true}]}];
 const Q=[
 {p:1,id:"hh",t:"How many people will live in the home?",type:"num",ph:"e.g. 3"},
-{p:1,id:"qual",t:"Yearly income of the people on the loan?",h:"Gross (before taxes).",type:"num",ph:"e.g. 60000",help:1},
-{p:1,id:"hhinc",t:"Yearly income of ALL adults who will live in the home?",h:"Gross. Include adults 18+ even if not on the loan.",type:"num",ph:"e.g. 105000",help:1},
+{p:1,id:"qual",t:"Yearly pay of the people on the loan?",h:"Before taxes.",type:"num",ph:"e.g. 60000",help:1},
+{p:1,id:"hhinc",t:"Yearly pay of all adults in the home?",h:"Include adults not on the loan.",type:"num",ph:"e.g. 105000",help:1},
 {p:1,id:"credit",t:"About what is your credit score?",o:[["Under 620",600],["620–639",630],["640–679",660],["680–719",700],["720 or higher",740],["Not sure",null]]},
-{p:1,id:"ft",t:"Are you a first-time homebuyer?",h:"Means you haven't owned a home in the last 3 years.",o:[["Yes",true],["No",false]]},
-{p:1,id:"fg",t:"Would you be the first in your family to own a home?",h:"Neither you nor your parents ever owned a home (or your parents lost theirs to foreclosure).",o:[["Yes",true],["No",false],["Not sure",false]]},
-{p:1,id:"edu",t:"Have you taken a homebuyer education class?",h:"Like Home Stretch or Framework. Many programs require it — you can take it later.",o:[["Yes",true],["Not yet",false]]},
-{p:2,id:"areas",t:"Where are you looking to live?",h:"Pick all that apply.",type:"multi"}];
+{p:1,id:"ft",t:"Is this your first home?",h:"You have not owned a home in the last 3 years.",o:[["Yes",true],["No",false]]},
+{p:1,id:"fg",t:"First in your family to own a home?",h:"You and your parents have not owned a home.",o:[["Yes",true],["No",false],["Not sure",false]]},
+{p:1,id:"edu",t:"Have you taken a homebuyer class?",h:"You can take it later.",o:[["Yes",true],["Not yet",false]]},
+{p:2,id:"areas",t:"Where do you want to live?",h:"Pick all that apply.",type:"multi"}];
 let i=0;const A={areas:[]};
 function show(){const s=document.getElementById('s');document.getElementById('pb').style.width=(i/Q.length*100)+'%';
- if(i>=Q.length)return results();const q=Q[i];let h=`<div class=part>Part ${q.p} of 2 · ${q.p==1?'About you':'Where you\'re looking'}</div><h2>${q.t}</h2>${q.h?`<div class=hint>${q.h}</div>`:''}`;
+ if(i>=Q.length)return results();const q=Q[i];let h=`<div class=part>${q.p==1?'About you':'Where you want to live'}</div><h2>${q.t}</h2>${q.h?`<div class=hint>${q.h}</div>`:''}`;
  if(q.type=="num")h+=`<input id=in type=number inputmode=numeric placeholder="${q.ph}" value="${A[q.id]??''}">`+(q.help?HELP:'');
  else if(q.type=="multi")h+=AREAS.map(g=>(g.g?`<div class=grp>${g.g}</div>`:'')+g.a.map(a=>`<label class="opt ${A.areas.includes(a.k)?'on':''}" onclick="tg('${a.k}',this)">${a.k}</label>`).join('')).join('');
  else h+=q.o.map((o,j)=>`<div class="opt ${A[q.id+'_i']===j?'on':''}" onclick="pick(${j})">${o[0]}</div>`).join('');
- h+=`<div class=nav>${i?'<button class=b onclick="i--;show()">Back</button>':''}${q.o?'':'<button onclick=nxt()>'+(i==Q.length-1?'See my programs':'Next')+'</button>'}</div>`;s.innerHTML=h;}
-function restart(){for(const k in A)delete A[k];A.areas=[];i=0;show();}
+ h+=`<div class=nav>${i?'<button class=b onclick="i--;show()">Back</button>':''}${q.o?'':'<button onclick=nxt()>'+(i==Q.length-1?'See my help':'Next')+'</button>'}</div>`;s.innerHTML=h;}
+function restart(){const keep=window.PRESET_AREA||'';for(const k in A)delete A[k];A.areas=keep?[keep]:[];i=0;show();}
+window.startHere=function(key){window.PRESET_AREA=key||'';for(const k in A)delete A[k];A.areas=key?[key]:[];i=0;go(0);show();};
 function pick(j){const q=Q[i];A[q.id]=q.o[j][1];A[q.id+'_i']=j;i++;show();}
 function tg(k,el){const x=A.areas.indexOf(k);x<0?A.areas.push(k):A.areas.splice(x,1);el.classList.toggle('on');}
 function nxt(){const q=Q[i];if(q.type=="num"){const raw=document.getElementById('in').value,v=+raw;if(raw===''||(!v&&!q.zero))return;A[q.id]=v;}else if(!A.areas.length)return;i++;show();}
 function st(s){s=s.toLowerCase().replace(/\bno closed\b/g,'').replace(/open\/closed/g,'');return /closed|no funds/.test(s)?['x','Closed']:/limited|not stated|verify|subject/.test(s)?['l','Limited']:['o','Open']}
+const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function checkedOn(d){const m=String(d||'').match(/(\d{4})-(\d{2})-(\d{2})/);return m?'Checked '+MO[+m[2]-1]+' '+(+m[3]):'';}
+function moneyWord(s){return s[1]==='Open'?'Money available':s[1]==='Closed'?'Out of money':'Running low';}
+function showAmt(p,path){if(path)return 'Up to $10,000';const raw=p.assistance_amount||'';if(!raw||raw==='not stated')return 'Amount varies';if(/first mortgage/i.test(p.assistance_type||'')&&!/\$/.test(raw))return 'A home loan';let a=raw.split(' (')[0].split(';')[0].trim();if(/^\$[\d,]+$/.test(a))return 'Up to '+a;return a.replace(/^up to/i,'Up to');}
 function line(p){return (p.assistance_type!=='not stated'?p.assistance_type:p.geography).split(/[;(]/)[0]}
 function card(p,b,e){const s=st(p.funding_status),v=incomeVerdict(p,b);return `<div class=c><b>${p.name}</b><span class="st ${s[0]}">${s[1]}</span><br><span class=amt>${p.assistance_amount=='not stated'?'Amount varies':p.assistance_amount.split(' (')[0]}</span> · ${line(p)}<div class="inc ${/fits/.test(v)?'ok':/over/.test(v)?'bad':''}">${v}</div><a href="${p.source_url}" target=_blank>Program details</a>${e.ver.length?`<div class=sm>Confirm: ${e.ver[0].split(':')[0].toLowerCase()}</div>`:''}</div>`}
 const isState=p=>{const r=RULES[p.name]||{};return !r.counties&&!r.cities&&!/first mortgage\)/.test(p.name)};
@@ -163,9 +210,9 @@ let MATCH=[],FEAT=false;function section(title,list,b){const y=[],n=[];list.forE
  y.forEach(([p])=>{if(!MATCH.includes(p.name))MATCH.push(p.name.replace(/^Associated Bank /,''))});return `<h3>${title}</h3>`+(y.length?y.map(([p,e])=>card(p,b,e)).join(''):'<div class=sm>No matching programs found here.</div>')+(n.length?`<details class=nf><summary>Why ${n.length} other program${n.length>1?'s':''} here don't fit</summary>${n.map(([p,e])=>`<div class=why><b>${p.name}</b><br>${e.fail.slice(0,2).join(' ')}</div>`).join('')}</details>`:'');}
 function lmiBox(){const a=A.addr||{};let res='';
  if(a.busy)res='<div class=sm>Checking…</div>';else if(a.err)res=`<div class="lr red">${a.err}</div>`;
- else if(a.geoid)res=!a.mn?`<div class="lr red">That address isn't in Minnesota.</div>`:`<div class="lr ${a.lmi?'green':'red'}">${a.lmi?'✓ This address is in a low-to-moderate income census tract':'✗ Not in a low-to-moderate income census tract'}</div><div class=sm>${a.matched} · tract ${a.geoid}${a.county?'':' · not in a PATH county'}</div>`;
- return `<div class=c id=lmibox><b>Have an address in mind?</b><div class=sm>Check if it's in a low-to-moderate income area (helps with PATH).</div><input id=addr placeholder="Street, city, MN ZIP" value="${(a.input||'').replace(/"/g,'&quot;')}" style="width:100%;padding:10px;font-size:15px;border:2px solid #dde;border-radius:8px;margin:8px 0" onkeydown="if(event.key=='Enter')lookupAddr()"><button onclick=lookupAddr() style="width:100%">Check address</button>${res}
- <div class=sm style="margin-top:6px">Uses the U.S. Census Bureau geocoder and FFIEC 2025 census tract income data (low/moderate = tract median family income under 80% of the area's). <a href="https://geomap.ffiec.gov/ffiecgeomap/" target=_blank>Double-check on the FFIEC Geocoder</a></div></div>`}
+ else if(a.geoid)res=!a.mn?`<div class="lr red">That address is not in Minnesota.</div>`:`<div class="lr ${a.lmi?'green':'red'}">${a.lmi?'This area has lower incomes.':'Not a lower-income area.'}</div>`;
+ return `<div class=c id=lmibox><b>Have an address?</b><div class=sm>Some help depends on the area.</div><input id=addr placeholder="Street, city, MN ZIP" value="${(a.input||'').replace(/"/g,'&quot;')}" style="width:100%;padding:10px;font-size:15px;border:2px solid #dde;border-radius:8px;margin:8px 0" onkeydown="if(event.key=='Enter')lookupAddr()"><button onclick=lookupAddr() style="width:100%">Check address</button>${res}
+ <details><summary>Details</summary><div class=sm>Uses the U.S. Census. <a href="https://geomap.ffiec.gov/ffiecgeomap/" target=_blank>Check the map</a></div></details></div>`}
 function amtNum(p){const m=(p.assistance_amount||'').match(/\$([\d,]+)/);return m?+m[1].replace(/,/g,''):0}
 
 const isMNH=p=>p.administrator==="Minnesota Housing"||/^MN Housing /.test(p.name);
@@ -237,28 +284,18 @@ function results(){MATCH=[];const hr=undefined,price=undefined;
  const picked=[];for(const prog of cash){if(picked.every(q=>stackOf(prog,q)==='yes'))picked.push(prog);}
  const total=picked.reduce((s,prog)=>s+prog.amt,0);
  const badge=p=>{const s=st(p.funding_status);return `<span class="st ${s[0]}">${s[1]}</span>`};
- const why=x=>{const L=[];if(isPath(x)){L.push('$10,000 grant used with an eligible first mortgage (conventional, CARE, ARM, construction or FHA). First-time buyers under the 80% income limit qualify anywhere in the PATH counties; others (income up to the 100% limit, or not first-time) need a home in a low-to-moderate income census tract. Credit and debt rules follow the first mortgage.');}
-  L.push(...x.e.fail);if(!x.e.fail.some(f=>/income/i.test(f)))L.push(x.ic.text);
-  if(x.e.ver.length)L.push('Confirm: '+x.e.ver.slice(0,2).map(v=>v.split(':')[0].toLowerCase()).join(', ')+'.');
-  L.push(`Checked for ${x.area}.`);return `<details class=wy><summary>Why?</summary>${L.map(t=>`<div>${t}</div>`).join('')}</details>`};
- const label={green:['✓','You may qualify'],yellow:['?','Maybe — confirm with a lender'],red:['✗',"Doesn't fit"]};
- const card=(x,i)=>{const amt=isPath(x)?'$10,000':(x.p.assistance_amount=='not stated'?'Amount varies':x.p.assistance_amount.split(' (')[0].split(';')[0]);
-  const nm=isPath(x)?'PATH Grant':x.p.name;const sub=isPath(x)?`<div class=sm>Program for Assisting Today's Homebuyer · $10,000 grant</div>`:'';const src=isPath(x)?`<div class=src>Info from the PATH program sheet (2025 markets table), checked ${x.p.date_checked}. Subject to credit approval and program guidelines; limits subject to change.</div>`:`<div class=src>Info from ${x.p.administrator.split(' (')[0]}'s public website, checked ${x.p.date_checked}. <a href="${x.p.source_url}" target=_blank rel=noopener>Source</a></div>`;const note=isPath(x)&&x.p._note?`<div class=pn>${x.p._note}</div>`:'';
+ const why=x=>{const L=[];if(isPath(x))L.push('A $10,000 grant used with a home loan.');
+  if(x.e.fail[0])L.push(x.e.fail[0]);else if(x.ic&&x.ic.text)L.push(x.ic.text);
+  return L.map(t=>`<div>${t}</div>`).join('');};
+ const card=(x,i)=>{const path=isPath(x),amt=showAmt(x.p,path),nm=path?'PATH Grant':x.p.name,s=st(x.p.funding_status);
   const meta=metaByName.get(x.p.name);
-  const combo=meta&&combos(meta).length?'<span class="combo">Can be combined</span>':'';
-  const mnhNote=meta&&!isMNH(x.p)&&combos(meta).some(q=>isMNH(q.x.p))?'<div class="mnh-note">Also works with Minnesota Housing</div>':'';
-  return x.v=='red'?`<div class="rc red slot" style="--d:${i}"><span class=ic>✗</span><span class=rn>${nm}</span>${badge(x.p)}${isPath(x)?sub:''}${why(x)}${src}</div>`
-  :`<div class="vc ${x.v} slot${isPath(x)?' feat':''}${combo?' has-combo':''}" style="--d:${i}">${combo}<div class=vh><span class=ic>${label[x.v][0]}</span>${(isPath(x)&&x.v=='yellow'?(x.p._anyw?'Potentially eligible - depends on the address':'Maybe'):label[x.v][1])}${badge(x.p)}</div><div class=va>${amt}</div><div class=vn>${nm}</div>${sub}${note}${(ANY||isLocalProgram(x.p))?`<div class=where>${whereText(x.p)}</div>`:''}${mnhNote}${why(x)}${src}</div>`};
+  const extra=(meta&&combos(meta).length?'<div>Can be used with other help.</div>':'')+(ANY||isLocalProgram(x.p)?`<div>${whereText(x.p)}</div>`:'')+(path?'':`<div><a href="${x.p.source_url}" target=_blank rel=noopener>Program page</a></div>`);
+  return `<div class="vc ${x.v} slot js-prog" data-prog="${encodeURIComponent(x.p.name)}" style="--d:${i}"><b>${nm}</b><div class=va>${amt}</div><span class="st ${s[0]}">${moneyWord(s)}</span><div class=sm>${checkedOn(x.p.date_checked)}</div><details><summary>Details</summary>${x.v=='red'?'<div>Not a match for these answers.</div>':''}${why(x)}${extra}</details></div>`;};
  function mnhCard(){if(!mnhItems.length)return '';
   const fit=mnhItems.filter(x=>x.v!=='red').length;
-  const rows=mnhItems.map(x=>{const tag=x.v==='green'?'<span class="st o">Yes</span>':x.v==='yellow'?'<span class="st l">Maybe</span>':'<span class="st x">Not a fit</span>';
-   const name=x.p.name.replace(/^MN Housing /,'');
-   let detail;if(x.v==='red'){detail=(RULES[x.p.name]&&RULES[x.p.name].closed)?'No funds to reserve right now.':(x.e.fail[0]||'Does not fit these answers');}
-   else if(/first mortgage/i.test(x.p.name))detail='1st mortgage';
-   else detail=x.p.assistance_amount==='not stated'?'amount not posted':x.p.assistance_amount.split(' (')[0].split(';')[0];
-   return `<li>${tag} <b>${name}</b> <span class=sm>${detail}</span></li>`;}).join('');
-  const cb=fit?'<span class="combo">Can be combined</span>':'';
-  return `<details class="mnh-card">${cb}<summary><span class="mnh-k">Minnesota Housing</span> <span class="mnh-sub">${fit} of ${mnhItems.length} programs may fit · tap to see types</span></summary><ul>${rows}</ul></details>`;}
+  const rows=mnhItems.map(x=>{const s=st(x.p.funding_status);const name=x.p.name.replace(/^MN Housing /,'');
+   return `<li><b>${name}</b> <span class=sm>${showAmt(x.p,false)} · ${moneyWord(s)}</span></li>`;}).join('');
+  return `<details class="mnh-card"><summary>Minnesota Housing · ${fit} may fit</summary><ul>${rows}</ul></details>`;}
  function higherBox(){
   const userInc=Math.max(A.qual||0,A.hhinc||0);
   if(userInc<110000) return '';
@@ -276,36 +313,35 @@ function results(){MATCH=[];const hr=undefined,price=undefined;
     }
     if(!best||seen.has(p.name)) continue;
     seen.add(p.name);
-    const amt=p.assistance_amount==='not stated'?'Amount varies':p.assistance_amount.split(' (')[0].split(';')[0];
-    rows.push(`<div class="hi-row"><b>${p.name}</b><div class="sm">Income limit ${$(best.L)} · ${amt} · ${p.geography}</div></div>`);
+    rows.push(`<div class="hi-row"><b>${p.name}</b><div class="sm">${showAmt(p,false)} · ${checkedOn(p.date_checked)}</div></div>`);
   }
   if(!rows.length) return '';
-  return `<div class="hi-box"><h3>Higher-income friendly programs <span class="hi-badge">Higher limit</span></h3><div class="sm">Your income is above the cap on many programs. These still list a limit above what you entered. City and county rules still apply.</div>${rows.join('')}</div>`;
+  return `<div class="hi-box"><h3>Higher pay limits</h3><div class="sm">Your pay is over many limits. These go higher.</div>${rows.join('')}</div>`;
  }
  let i=0;let h=higherBox();
- h+=total?`<div class="est">Estimated help: <b>${$(total)}</b> <span class="sm">(estimate only)</span></div>`:'';
-  h+=`<div class=sum><div class=sn>${g.length+y.length}</div><div>program${g.length+y.length==1?'':'s'} you may qualify for<br><span class=sm>${g.length} likely · ${y.length} maybe${NF.length?` · ${NF.length} more out of funds (below)`:''}</span></div></div>`;
-  if(ANY){buildAnyMap(items.filter(x=>x.v!=='red'&&!inNF.has(x)),st,x=>isPath(x)?'$10,000':(x.p.assistance_amount=='not stated'?'Amount varies':x.p.assistance_amount.split(' (')[0].split(';')[0]));
-   h+=`<button type=button class=mapbtn onclick="openAnyMap()">See it on a map</button><div class=sm style="margin:6px 2px">You picked Anywhere in Minnesota, so this shows every program your answers fit, in any county or city. Each one says where the home has to be.</div>`;
+ h+=total?`<div class="est">About <b>${$(total)}</b> in help</div>`:'';
+  h+=`<div class=sum><div class=sn>${g.length+y.length}</div><div>may fit you</div></div>`;
+  if(ANY){buildAnyMap(items.filter(x=>x.v!=='red'&&!inNF.has(x)),st,x=>showAmt(x.p,isPath(x)));
+   h+=`<button type=button class=mapbtn onclick="openAnyMap()">See it on a map</button>`;
    const gy=g.concat(y).sort((a,b)=>(isPath(b)-isPath(a))||(a.rank-b.rank)||(amtNum(b.p)-amtNum(a.p))),av=gy.filter(x=>st(x.p.funding_status)[1]==='Open'),lm=gy.filter(x=>st(x.p.funding_status)[1]!=='Open');
-   h+=`<h3 class=gh>Funds available now (${av.length})</h3>`+(av.length?av.map(x=>card(x,i++)).join(''):'<div class=sm>None right now.</div>');
-   h+=`<h3 class=gh>Limited or unconfirmed funds (${lm.length})</h3><div class=sm>These may run out or need a status check. Confirm with the program or a lender first.</div>`+lm.map(x=>card(x,i++)).join('');
-   if(NF.length)h+=`<details class=nf><summary>Currently out of funds (${NF.length})</summary><div class=sm style="margin:6px 0">These fit your answers but have no funds to reserve right now. Funding changes, so the MN DPA Update can tell you when something reopens.</div>${NF.map(x=>`<div class=why><b>${x.p.name}</b> <span class="st x">No funds</span><div class=sm>${whereText(x.p)} Last checked ${x.p.date_checked}.</div></div>`).join('')}</details>`;}
+   h+=`<h3 class=gh>Money available (${av.length})</h3>`+(av.length?av.map(x=>card(x,i++)).join(''):'<div class=sm>None right now.</div>');
+   h+=`<h3 class=gh>Running low (${lm.length})</h3>`+lm.map(x=>card(x,i++)).join('');
+   if(NF.length)h+=`<details class=nf><summary>Out of money (${NF.length})</summary>${NF.map(x=>`<div class=why><b>${x.p.name}</b> <span class="st x">Out of money</span><div class=sm>${checkedOn(x.p.date_checked)}</div></div>`).join('')}</details>`;}
   else{const pth=items.find(isPath);if(pth)h+=card(pth,i++);h+=g.concat(y).filter(x=>!isPath(x)).map(x=>card(x,i++)).join('');}
  h+=lmiBox();
- if(r.length)h+=`<h4>Doesn't fit (${r.length})</h4><div class=rg>`+r.map(x=>card(x,i++)).join('')+'</div>';
+ if(r.length)h+=`<h4>Not a match (${r.length})</h4><div class=rg>`+r.map(x=>card(x,i++)).join('')+'</div>';
  h+=mnhCard();
- h+=`<div class="c" style="text-align:center;margin-top:18px"><b>Talk to Alex</b><div class=sm>Questions about these programs? Text or call. Texting is easiest.</div><a class=lo onclick="window.dpaTrack&&dpaTrack('cta_text')" href="sms:6124773614?&body=${encodeURIComponent('Hi Alex — [DPA Finder site] I used the MN DPA Finder website quiz and have a question.')}">Text Alex · 612-477-3614</a><a class=lo style="background:#fff;color:#0a5;border:2px solid #0a5" href="tel:+16513061775">Call the office · 651-306-1775</a><div class=sm style="margin-top:8px">Alex Carr, AVP, CRA Mortgage Loan Officer<br>Associated Bank · NMLS #2235708<br>Cell/text 612-477-3614 · Office 651-306-1775</div><div class=sm style="margin-top:6px">Educational only. Not a commitment to lend.</div></div>
- <h3>FAQ</h3><details class=faq><summary>HUD AMI vs. program limits</summary><p>Some programs use HUD Area Median Income (AMI) percentages that vary by county and household size (e.g., 80% AMI for a 4-person Twin Cities household is $105,200 for FY2026, per HUD). Others, like Minnesota Housing, set their own limits by area and household size.</p></details><details class=faq><summary>Qualifying vs. household income</summary><p>Always use gross (before-tax) income. Qualifying income is what a lender counts from people on the loan (W-2 pay, steady overtime/bonus, self-employment per tax returns); household income is all adults 18+ living in the home, even if not on the loan. Example: you $60k + spouse not on loan $30k + adult child $15k = qualifying $60k, household $105k.</p></details><details class=faq><summary>Who is a first-time buyer?</summary><p>Generally someone who hasn't owned a home in the last 3 years (Minnesota Housing, FirstGenDPA.org).</p></details><details class=faq><summary>Who is a first-generation buyer?</summary><p>You (and co-borrowers) have never owned a home, and your parents or guardians never owned one or lost it to foreclosure (FirstGenDPA.org, Washington County CDA).</p></details><details class=faq><summary>What is homebuyer education?</summary><p>A class on budgeting, credit, and the buying process. Most programs accept Home Stretch or Framework; find classes at hocmn.org. Some, like the First-Gen Fund, require it before you sign a purchase agreement.</p></details><details class=faq><summary>Can I combine programs?</summary><p>Often, yes. A Can be combined badge means that program may work with another one that fits you. Minnesota Housing lets you use only one of MPL, DPL, or DPL+ at a time. Confirm the mix with a lender.</p></details><details class=faq><summary>What if a program isn't a fit right now?</summary><p>Funding changes. The MN DPA Update is a short email when something changes, so you can plan your purchase. A lender can also walk through other options with you.</p></details><details class=faq><summary>Grant vs. deferred vs. forgivable</summary><p>A grant is never repaid. A deferred loan has no monthly payment but is repaid when you sell, refinance, or pay off the mortgage. A forgivable loan shrinks each year you stay (e.g., the First-Gen Fund forgives 20% per year over 5 years).</p></details><div class=foot><p>Educational tool only. Not a loan application, pre-approval, or commitment to lend. Program terms, income limits and funding change often; confirm with the program administrator or a lender. Results are estimates based on the information you enter.</p><p>Not affiliated with or endorsed by Minnesota Housing, HUD, FFIEC, or the listed program administrators.</p><p>Privacy: your quiz answers stay on your device (if site analytics are on, only anonymous visit counts and quiz start/finish/contact-click events are recorded); the address check sends only the address to the U.S. Census Bureau.</p><p><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" style="vertical-align:middle"><path d="M16 3 2 13h4v15h20V13h4z" fill="none" stroke="#555" stroke-width="2"/><rect x="10" y="16" width="12" height="2.5" fill="#555"/><rect x="10" y="21" width="12" height="2.5" fill="#555"/></svg> Equal Housing Opportunity</p></div><div class=nav><button class=b onclick="restart()">Start over</button></div>`;
+ h+=`<div class="c" style="text-align:center;margin-top:18px"><b>Talk to a lender</b><a class=lo onclick="window.dpaTrack&&dpaTrack('cta_text')" href="sms:6124773614?&body=${encodeURIComponent('Hi Alex — I used the quiz and have a question.')}">Text Alex · 612-477-3614</a><a class=lo style="background:#fff;color:#0a5;border:2px solid #0a5" href="tel:+16513061775">Call 651-306-1775</a><div class=sm>Alex Carr · NMLS #2235708</div></div>
+ <h3>Questions</h3><details class=faq><summary>What pay do I enter?</summary><p>Use pay before taxes.</p></details><details class=faq><summary>What is a first-time buyer?</summary><p>You have not owned a home in the last 3 years.</p></details><details class=faq><summary>Is the help free?</summary><p>A grant you do not pay back. Some help is a loan you pay when you sell.</p></details><div class=foot><p>Not a loan offer. Your answers stay on this phone. Equal Housing Opportunity.</p></div><div class=nav><button class=b onclick="restart()">Start over</button></div>`;
  document.getElementById('s').innerHTML=h;document.getElementById('pb').style.width='100%';window.scrollTo(0,0);}
 const qs=new URLSearchParams(location.search);if(qs.get('demo')){if(qs.get('addr'))setTimeout(()=>{document.getElementById('addr').value=qs.get('addr');lookupAddr()},300);Object.assign(A,{hh:3,qual:90000,hhinc:98000,credit:700,ft:true,fg:false,rent:1500,pay:2100,edu:true,areas:["Hennepin County","Minneapolis","Rochester"]});i=qs.get('demo')=='q'?Q.length-1:Q.length;if(qs.get('ft')=='n')A.ft=false;if(qs.get('area'))A.areas=[qs.get('area')];if(qs.get('demo')!=='q'){home.hidden=true;app.hidden=false;}}
-show();</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script><script>function tab(i){document.getElementById("quizTab").hidden=!!i;document.getElementById("classTab").hidden=!i;tq.classList.toggle("on",!i);tc.classList.toggle("on",!!i);scrollTo(0,0)}if(location.hash=="#classes")tab(1)</script><script>(function(){var t=function(e,p){window.dpaTrack&&dpaTrack(e,p)};var g=window.go;if(g)window.go=function(i){t(i?'tab_classes':'quiz_start');return g.apply(this,arguments)};var tb=window.tab;if(tb)window.tab=function(i){return tb.apply(this,arguments)};document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#tc'))t('tab_classes')});var r=window.results;if(r)window.results=function(){var o=r.apply(this,arguments);try{t('quiz_complete',{matches:(window.MATCH||[]).length})}catch(e){}return o}})();</script>
-<button type="button" id="dpa-side" onclick="openDpaUpdate()">Get DPA updates</button>
+show();if(window.mountHomeMap)mountHomeMap(document.getElementById('home-map'),PROGRAMS,st);</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script><script>function tab(i){document.getElementById("quizTab").hidden=!!i;document.getElementById("classTab").hidden=!i;tq.classList.toggle("on",!i);tc.classList.toggle("on",!!i);scrollTo(0,0)}if(location.hash=="#classes")tab(1)</script><script>(function(){var t=function(e,p){window.dpaTrack&&dpaTrack(e,p)};var g=window.go;if(g)window.go=function(i){t(i?'tab_classes':'quiz_start');return g.apply(this,arguments)};var tb=window.tab;if(tb)window.tab=function(i){return tb.apply(this,arguments)};document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#tc'))t('tab_classes')});var r=window.results;if(r)window.results=function(){var o=r.apply(this,arguments);try{t('quiz_complete',{matches:(window.MATCH||[]).length})}catch(e){}return o}})();</script>
+<button type="button" id="dpa-side" onclick="openDpaUpdate()">Get updates</button>
 <div id="dpa-modal" onclick="if(event.target==this)closeDpaUpdate()" role="dialog" aria-modal="true" aria-labelledby="dpa-up-title">
  <div class="box dpa-up">
   <button type="button" id="dpa-x" aria-label="Close" onclick="closeDpaUpdate()">×</button>
-  <h3 id="dpa-up-title">Get the MN DPA Update</h3>
-  <p>A short email when something changes with down payment help in Minnesota. When help changes, you can plan your purchase. Simple, no spam.</p>
+  <h3 id="dpa-up-title">Get updates</h3>
+  <p>A short email when down payment help changes.</p>
   <form id="dpa-up-form">
    <input type="text" name="name" placeholder="Name (optional)" autocomplete="name" aria-label="Name (optional)">
    <input type="email" name="email" placeholder="you@email.com" required autocomplete="email" aria-label="Email">
@@ -315,9 +351,9 @@ show();</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.
    <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
    <button type="submit">Keep me posted</button>
   </form>
-  <div id="dpa-pending" class="dpa-pending" hidden>The MN DPA Update signup isn't switched on yet. You can still <a href="sms:6124773614?&amp;body=Hi%20Alex%20%E2%80%94%20%5BDPA%20Finder%20site%5D%20Please%20keep%20me%20posted%20on%20the%20MN%20DPA%20Update.">text Alex</a> at 612-477-3614.</div>
+  <div id="dpa-pending" class="dpa-pending" hidden>Email updates are not on yet. You can still <a href="sms:6124773614?&amp;body=Hi%20Alex%20%E2%80%94%20Please%20keep%20me%20posted%20on%20down%20payment%20help.">text Alex</a> at 612-477-3614.</div>
   <div id="dpa-msg" role="status"></div>
-  <small>Educational updates only — not advice. Reply stop to unsubscribe.</small>
+  <small>Not advice. Reply stop to quit.</small>
  </div>
 </div>
 <script>
@@ -343,10 +379,10 @@ document.getElementById('dpa-up-form').addEventListener('submit',async function(
   <button type="button" id="rer-x" aria-label="Close" onclick="closeSponsor()">×</button>
   <p class="kicker">Mortgage questions</p>
   <h3 id="rer-title">Talk to Alex</h3>
-  <p>Alex Carr, AVP, CRA Mortgage Loan Officer, Associated Bank. NMLS #2235708.</p>
-  <a class="step-btn" onclick="window.dpaTrack&&dpaTrack('cta_text')" href="sms:6124773614?&body=Hi%20Alex%20%E2%80%94%20%5BDPA%20Finder%20site%5D%20I%20have%20a%20question%20about%20down%20payment%20help.">Text Alex · 612-477-3614</a>
+  <p>Alex Carr, loan officer. NMLS #2235708.</p>
+  <a class="step-btn" onclick="window.dpaTrack&&dpaTrack('cta_text')" href="sms:6124773614?&body=Hi%20Alex%20%E2%80%94%20I%20have%20a%20question%20about%20down%20payment%20help.">Text Alex · 612-477-3614</a>
   <p class="sm" style="margin-top:10px">Cell/text <a href="sms:6124773614">612-477-3614</a> · Office <a href="tel:+16513061775">651-306-1775</a></p>
-  <p class="sm">Educational information only. Not a commitment to lend.</p>
+  <p class="sm">Not a loan offer.</p>
  </div>
 </div>
 </body></html>
