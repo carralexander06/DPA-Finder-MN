@@ -33,10 +33,9 @@ function parsePeople(text){
  const t=String(text||'').toLowerCase();
  const m=t.match(/(\d+)/);
  if(!m) return null;
- let n=+m[1];
- if(/\b(kid|kids|child|children)\b/.test(t)) n=Math.min(8,n+2);
+ const n=+m[1];
  if(n<1||n>12) return null;
- return n;
+ return {n:n, kids:/\b(kid|kids|child|children)\b/.test(t)};
 }
 function parsePlace(text){
  const t=String(text||'').toLowerCase().replace(/\./g,'').replace(/\s+/g,' ').trim();
@@ -57,6 +56,7 @@ function parseYes(text){
  return null;
 }
 window.__parseHelper={parseMoney,parsePeople,parsePlace,parseYes};
+window.__helperLive=function(){return {hh:ans&&ans.hh,kids:ans&&ans.kids,part:part};};
 
 const css=document.createElement('style');
 css.textContent=`
@@ -80,6 +80,14 @@ css.textContent=`
 .reel{background:#12343d;color:#fff;border-radius:10px;min-height:64px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-weight:700;font-size:13px}
 #helper-out .vc{margin:8px 0}
 .helper-legal{font-size:12px;color:#334;margin:8px 0 0}
+.js-prog{cursor:pointer}
+#next-steps{position:fixed;inset:0;z-index:90;background:rgba(18,40,46,.5);display:flex;align-items:flex-end;justify-content:center;padding:10px}
+#next-steps[hidden]{display:none}
+.next-box{background:#fff;width:min(520px,100%);max-height:min(92vh,760px);overflow:auto;border-radius:16px;padding:0 14px 14px;position:relative}
+.next-box h3{margin:8px 0 4px}
+.next-box ol{margin:8px 0 8px 18px;padding:0}
+.next-box li{margin:8px 0}
+.next-x{position:absolute;top:8px;right:8px;z-index:2;width:36px;height:36px;border-radius:50%;background:#eef3f4;color:#12343d;flex:none;padding:0}
 @media (prefers-reduced-motion:reduce){.reel{transition:none}}
 `;
 document.head.appendChild(css);
@@ -146,7 +154,7 @@ function afterHome(val){
 function pick(label,val){
  say('you',label);
  if(STEPS[step].id==='place'){applyPlace(val);return next();}
- if(STEPS[step].id==='hh'){ans.hh=val;return next();}
+ if(STEPS[step].id==='hh'){if(part==='adults'){ans.hh=val+(ans.kids||0);part=null;return next();}ans.kids=0;ans.hh=val;return next();}
  if(STEPS[step].id==='income'){ans.income=val;return next();}
  if(STEPS[step].id==='home'&&part!==1) return afterHome(val);
  if(STEPS[step].id==='home'){ans.fg=val===true;return next();}
@@ -155,7 +163,8 @@ function pick(label,val){
 function onType(text){
  const id=STEPS[step]&&STEPS[step].id;
  if(id==='place'){const p=parsePlace(text);if(!p){say('bot','Try a city or county, like Minneapolis.');return;}say('you',text);applyPlace(p);return next();}
- if(id==='hh'){const n=parsePeople(text);if(!n){say('bot','Type a number, like 3 or 2 kids.');return;}say('you',text);ans.hh=n;return next();}
+ if(id==='hh'&&part==='adults'){const t=text.toLowerCase();let adults=null;if(/\b(just me|only me|myself|alone)\b/.test(t))adults=1;else if(/\b(partner|spouse|two adults|2 adults)\b/.test(t))adults=2;if(!adults){say('bot','Tap Just me or Me + partner.');return;}say('you',text);ans.hh=adults+(ans.kids||0);part=null;return next();}
+ if(id==='hh'){const parsed=parsePeople(text);if(!parsed){say('bot','Type a number, like 3 or 2 kids.');return;}say('you',text);if(parsed.kids){ans.kids=parsed.n;part='adults';say('bot','Just you, or a partner too?');setChips([['Just me',1],['Me + partner',2]]);return;}ans.kids=0;ans.hh=parsed.n;return next();}
  if(id==='income'||id==='save'){const n=parseMoney(text);if(n==null){say('bot','Type a number, like $60k.');return;}say('you',text);if(id==='income')ans.income=n;else ans.saved=n;return next();}
  if(id==='home'){const y=parseYes(text);if(y==null){say('bot','Tap Yes or No.');return;}say('you',text);if(part!==1) return afterHome(y===true);ans.fg=y===true;return next();}
 }
@@ -197,7 +206,7 @@ function card(row){
  const when=window.checkedOn?checkedOn(p.date_checked):'';
  const word=window.moneyWord?moneyWord(row.s):(row.s[1]==='Open'?'Money available':'Running low');
  const where=window.whereText?whereText(p):'';
- return `<div class="vc ${row.v}"><b>${esc(name)}</b><div class="va">${esc(amt)}</div><span class="st ${row.s[0]}">${esc(word)}</span><div class="sm">${esc(when)}</div><details><summary>Details</summary><div>${esc(where)}</div>${path?'':`<div><a href="${esc(p.source_url||p.url||'')}" target="_blank" rel="noopener">Program page</a></div>`}</details></div>`;
+ return `<div class="vc ${row.v} js-prog" data-prog="${encodeURIComponent(p.name)}"><b>${esc(name)}</b><div class="va">${esc(amt)}</div><span class="st ${row.s[0]}">${esc(word)}</span><div class="sm">${esc(when)}</div><details><summary>Details</summary><div>${esc(where)}</div>${path?'':`<div><a href="${esc(p.source_url||p.url||'')}" target="_blank" rel="noopener">Program page</a></div>`}</details></div>`;
 }
 function showResults(rows){
  spin.hidden=true;
@@ -266,4 +275,49 @@ window.openHelper=function(place){
  document.body.style.overflow='hidden';
  ask();
 };
+const CLASS_URL='https://www.hocmn.org/for-homebuyers/homebuyer-education/';
+function extraLine(p){
+ const edu=String(p.homebuyer_education||'');
+ const blob=(edu+' '+String(p.notes||'')).toLowerCase();
+ if(/before purchase agreement/.test(blob)) return 'Take the class before you sign a purchase agreement.';
+ if(/before offer|60\+ days before offer/.test(blob)) return 'Do this before you make an offer.';
+ if(/before closing/.test(blob)) return 'Take the class before closing.';
+ if(/at least one borrower/.test(edu.toLowerCase())) return 'At least one buyer needs the class.';
+ if(/only if all borrowers first-time|if all fthb/.test(edu.toLowerCase())) return 'Needed if everyone on the loan is buying a first home.';
+ return '';
+}
+let stepsEl;
+function openNextSteps(p){
+ if(!stepsEl){
+  stepsEl=document.createElement('div');
+  stepsEl.id='next-steps';
+  stepsEl.hidden=true;
+  stepsEl.setAttribute('role','dialog');
+  stepsEl.setAttribute('aria-modal','true');
+  stepsEl.setAttribute('aria-labelledby','next-title');
+  document.body.appendChild(stepsEl);
+  stepsEl.addEventListener('click',e=>{if(e.target===stepsEl||e.target.closest('.next-x')) stepsEl.hidden=true;});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stepsEl&&!stepsEl.hidden){stepsEl.hidden=true;e.stopPropagation();}},true);
+ }
+ const s=st(p.funding_status);
+ const word=moneyWord(s);
+ const when=checkedOn(p.date_checked);
+ const extra=extraLine(p);
+ const show=p.name.replace(/^Associated Bank /,'');
+ const sms='sms:6124773614?&body='+encodeURIComponent('Hi Alex — I want to ask about '+show+'.');
+ stepsEl.innerHTML=`<div class="next-box"><button type="button" class="next-x" aria-label="Close">×</button>${window.skylineBar?skylineBar():''}<p class="sm">${esc(show)}</p><span class="st ${s[0]}">${esc(word)}</span><div class="sm">${esc(when)}</div><h3 id="next-title">How to get this money</h3><ol><li><b>Take a class.</b> You need an approved homebuyer class to reserve this money. <a href="${CLASS_URL}" target="_blank" rel="noopener">Find a class</a>. An online class called Framework is also an option. Your certificate is good for about a year.</li><li><b>Talk to a lender.</b> A lender reviews your file and reserves the money for you. Talking to a lender can also open up other loan programs you may qualify for.</li><li><b>Get approved, then shop.</b></li></ol>${extra?`<p>${esc(extra)}</p>`:''}<div class="place-actions"><a class="primary" href="${CLASS_URL}" target="_blank" rel="noopener">Find a class</a><a class="primary" href="${sms}">Talk to Alex</a></div><p class="sm">Text or call <a href="sms:6124773614">612-477-3614</a> · Office <a href="tel:+16513061775">651-306-1775</a></p><p class="helper-legal">Not a loan offer. Equal Housing Opportunity.</p></div>`;
+ stepsEl.hidden=false;
+}
+window.openNextStepsByName=function(enc){
+ const name=decodeURIComponent(enc||'');
+ let p=(typeof PROGRAMS==='undefined'?[]:PROGRAMS).find(x=>x.name===name);
+ if(!p&&/^PATH/.test(name)) p=PROGRAMS.find(x=>/^Associated Bank PATH/.test(x.name));
+ if(p) openNextSteps(p);
+};
+document.addEventListener('click',e=>{
+ if(e.target.closest('a,button,summary,details')) return;
+ const card=e.target.closest('.js-prog');
+ if(!card) return;
+ window.openNextStepsByName(card.getAttribute('data-prog'));
+});
 })();

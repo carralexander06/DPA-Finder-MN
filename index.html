@@ -290,7 +290,7 @@ function results(){MATCH=[];const hr=undefined,price=undefined;
  const card=(x,i)=>{const path=isPath(x),amt=showAmt(x.p,path),nm=path?'PATH Grant':x.p.name,s=st(x.p.funding_status);
   const meta=metaByName.get(x.p.name);
   const extra=(meta&&combos(meta).length?'<div>Can be used with other help.</div>':'')+(ANY||isLocalProgram(x.p)?`<div>${whereText(x.p)}</div>`:'')+(path?'':`<div><a href="${x.p.source_url}" target=_blank rel=noopener>Program page</a></div>`);
-  return `<div class="vc ${x.v} slot" style="--d:${i}"><b>${nm}</b><div class=va>${amt}</div><span class="st ${s[0]}">${moneyWord(s)}</span><div class=sm>${checkedOn(x.p.date_checked)}</div><details><summary>Details</summary>${x.v=='red'?'<div>Not a match for these answers.</div>':''}${why(x)}${extra}</details></div>`;};
+  return `<div class="vc ${x.v} slot js-prog" data-prog="${encodeURIComponent(x.p.name)}" style="--d:${i}"><b>${nm}</b><div class=va>${amt}</div><span class="st ${s[0]}">${moneyWord(s)}</span><div class=sm>${checkedOn(x.p.date_checked)}</div><details><summary>Details</summary>${x.v=='red'?'<div>Not a match for these answers.</div>':''}${why(x)}${extra}</details></div>`;};
  function mnhCard(){if(!mnhItems.length)return '';
   const fit=mnhItems.filter(x=>x.v!=='red').length;
   const rows=mnhItems.map(x=>{const s=st(x.p.funding_status);const name=x.p.name.replace(/^MN Housing /,'');

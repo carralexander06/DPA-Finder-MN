@@ -51,7 +51,7 @@ function geoOf(p){const r=RULES[p.name]||{};
 
 /* build the data the map reads, from the quiz results (eligible + has funds) */
 window.buildAnyMap=function(list,st,amtLabel){
- window.ANYMAP=list.map(x=>({name:isPathP(x.p)?'PATH Grant (Associated Bank)':x.p.name,amount:amtLabel(x),status:st(x.p.funding_status)[1]==='Open'?'o':'l',
+ window.ANYMAP=list.map(x=>({name:isPathP(x.p)?'PATH Grant (Associated Bank)':x.p.name,real:x.p.name,amount:amtLabel(x),status:st(x.p.funding_status)[1]==='Open'?'o':'l',
   verdict:x.v,checked:x.p.date_checked,where:whereText(x.p),url:isPathP(x.p)?'':(x.p.source_url||x.p.url||''),geo:geoOf(x.p)}));};
 
 /* ---- styles ---- */
@@ -109,7 +109,7 @@ function places(){const M=window.ANYMAP||[],pl={};
  return pl;}
 function checkedOn(d){const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const m=String(d||'').match(/(\d{4})-(\d{2})-(\d{2})/);return m?'Checked '+mo[+m[2]-1]+' '+(+m[3]):'';}
 function progHtml(m){const word=m.status==='o'?'Money available':m.status==='x'?'Out of money':'Running low';
- return `<div class=am-p><b>${m.name}</b><div class=amt>${m.amount}</div><span class="st ${m.status}">${word}</span><div class=sm>${checkedOn(m.checked)}</div><details><summary>Details</summary><div>${m.where}</div>${m.url?`<div><a href="${m.url}" target=_blank rel=noopener>Program page</a></div>`:''}</details></div>`;}
+ return `<div class="am-p js-prog" data-prog="${encodeURIComponent(m.real||m.name)}"><b>${m.name}</b><div class=amt>${m.amount}</div><span class="st ${m.status}">${word}</span><div class=sm>${checkedOn(m.checked)}</div><details><summary>Details</summary><div>${m.where}</div>${m.url?`<div><a href="${m.url}" target=_blank rel=noopener>Program page</a></div>`:''}</details></div>`;}
 function panel(){const pl=places(),P=document.getElementById('am-panel'),M=window.ANYMAP||[],state=M.filter(m=>!m.geo.counties.length&&!m.geo.cities.length);
  let h='';
  if(sel&&pl[sel]){const s=pl[sel];h+=`<div class=am-h>${s.label}</div>`+s.items.map(progHtml).join('');
@@ -180,7 +180,7 @@ window.mountHomeMap=function(root,programs,st){if(!root||!programs)return;
    if(z||key==='duluth'||key==='st. cloud'){const t=document.createElementNS('http://www.w3.org/2000/svg','text');
     const off=z?{'shoreview':[2.6,-1.6],'minneapolis':[-2.8,1.6],'st paul':[-1.5,2.8],'woodbury':[2.6,1.4],'northfield':[2.6,1.2]}[key]||[2.6,1]:[7,3];
     t.setAttribute('x',ci.xy[0]+off[0]);t.setAttribute('y',ci.xy[1]+off[1]);if(z&&(key==='minneapolis'||key==='st paul'))t.setAttribute('text-anchor','end');t.textContent=ci.label;g.appendChild(t);}});}
- function row(x){const p=x.p;return `<div class=hp-row><b>${escH(isPathP(p)?'PATH Grant':p.name)}</b><div class=amt>${escH(plainAmt(p))}</div><span class="st ${x.status}">${STATUS[x.status]}</span><div class=sm>${escH(checkedOnMap(p.date_checked))}</div><details><summary>Details</summary><div>${escH(whereText(p))}</div></details></div>`;}
+ function row(x){const p=x.p;return `<div class="hp-row js-prog" data-prog="${encodeURIComponent(p.name)}"><b>${escH(isPathP(p)?'PATH Grant':p.name)}</b><div class=amt>${escH(plainAmt(p))}</div><span class="st ${x.status}">${STATUS[x.status]}</span><div class=sm>${escH(checkedOnMap(p.date_checked))}</div><details><summary>Details</summary><div>${escH(whereText(p))}</div></details></div>`;}
  function showPanel(){const box=document.getElementById('home-panel');if(!box)return;
   if(!sel){box.innerHTML='';return;}
   const s=placeMeta(sel);
